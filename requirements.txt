@@ -1,0 +1,8 @@
+PySide6
+PySide6-Fluent-Widgets
+pyqtgraph
+psutil
+packaging
+send2trash
+xxhash
+
