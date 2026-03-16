@@ -143,8 +143,11 @@ class CleanWorker(QThread):
             freed = result["freed_space"]
             files = result["cleaned_files"]
             failed = result["failed_files"]
+            skipped = result.get("skipped_targets", [])
             gb_freed = freed / (1024**3)
             msg = f"Clean logic finished. Freed ~{gb_freed:.2f} GB! ({files} items recycled, {failed} access denied)."
+            if skipped:
+                msg += f" {len(skipped)} targets skipped (safety checks)."
             self.result_data = (True, msg)
             self.done.emit()
         except Exception as e:

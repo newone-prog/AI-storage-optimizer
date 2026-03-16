@@ -1,6 +1,13 @@
 import os
 import gc
-import torch
+
+try:
+    import torch
+
+    TORCH_AVAILABLE = True
+except ImportError:
+    TORCH_AVAILABLE = False
+
 from core.gpu_utils import gpu_manager
 from utils.logger import get_logger
 
@@ -11,7 +18,7 @@ class SLMProcessor:
     """Provides natural language explanations for storage anomalies using a local Small Language Model."""
 
     def __init__(self):
-        self.device = "cuda:0" if gpu_manager.has_gpu else "cpu"
+        self.device = "cuda:0" if (TORCH_AVAILABLE and gpu_manager.has_gpu) else "cpu"
         self.model = None
         self.tokenizer = None
         self.is_loaded = False
@@ -29,9 +36,13 @@ class SLMProcessor:
             # so we load the seq2seq model directly.
             model_name = "google/flan-t5-small"
             self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-            self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(
-                self.device
-            )
+            if "cuda" in self.device:
+                try:
+                    self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name, device_map="balanced")
+                except ValueError:
+                    self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(self.device)
+            else:
+                self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(self.device)
             self.is_loaded = True
             logger.info("SLM Engine loaded and ready.")
         except ImportError:
@@ -45,6 +56,9 @@ class SLMProcessor:
         self, anomaly_type: str, item_path: str, size_gb: float
     ) -> str:
         """Translates technical storage telemetry into human-readable advice."""
+        if not TORCH_AVAILABLE:
+            return f"These {anomaly_type} files are consuming {size_gb:.2f} GB at {os.path.basename(item_path)}. Safely removable."
+
         if not self.is_loaded:
             try:
                 self._load_model()

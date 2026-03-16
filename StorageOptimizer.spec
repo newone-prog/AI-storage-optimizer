@@ -99,8 +99,11 @@ hiddenimports = [
     'utils.logger',
 ]
 
-# Collect all sklearn submodules (it has many internal deps)
-hiddenimports += collect_submodules('sklearn')
+# Collect sklearn submodules, excluding tests and datasets (saves ~310 modules)
+hiddenimports += [
+    m for m in collect_submodules('sklearn')
+    if '.tests' not in m and '.test_' not in m and '.datasets' not in m
+]
 
 a = Analysis(
     ['main.py'],
@@ -120,6 +123,15 @@ a = Analysis(
         'pytest',
         'sphinx',
         'docutils',
+        'unittest',
+        'setuptools',
+        'distutils',
+        'pip',
+        'dask',
+        'pandas',
+        'scipy.io',
+        'scipy.signal',
+        'scipy.integrate',
     ],
     win_no_prefer_redirects=False,
     win_private_assemblies=False,

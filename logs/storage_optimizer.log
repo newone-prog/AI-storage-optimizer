@@ -3124,3 +3124,407 @@ At line:1 char:1
 2026-03-11 01:51:24,453 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
 2026-03-11 01:51:24,453 - AIAdvisor - INFO - Deep AI Analysis triggered.
 2026-03-11 01:51:34,396 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
+2026-03-16 22:14:19,350 - StorageOptimizer - INFO - Logger initialized.
+2026-03-16 22:14:19,952 - AppSettings - INFO - Settings loaded from C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 22:15:28,596 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-16 22:15:40,875 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 22:15:40,888 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 22:15:40,963 - CopilotMemory - INFO - CopilotMemory database tables verified.
+2026-03-16 22:15:40,963 - CopilotMemory - INFO - CopilotMemory initialized | session=47f95e7e-2fe | db=C:\Users\devan\AppData\Local\StorageOptimizer\copilot_memory.db
+2026-03-16 22:15:40,968 - CopilotBrain - INFO - No brain file found. Starting fresh.
+2026-03-16 22:15:40,968 - CopilotBrain - INFO - Active intents rebuilt: 25 total (25 base + 0 new)
+2026-03-16 22:15:40,969 - CopilotBrain - INFO - CopilotBrain initialized | brain_file=C:\Users\devan\AppData\Roaming\StorageOptimizer\copilot_brain.json
+2026-03-16 22:15:40,969 - AICopilot - INFO - AI Copilot v3 initialized (self-improving reasoning engine)
+2026-03-16 22:16:36,257 - Scanner - INFO - Starting comprehensive storage scan...
+2026-03-16 22:16:36,258 - Scanner - INFO - Scanning User Temp: C:\Users\devan\AppData\Local\Temp
+2026-03-16 22:16:36,423 - Scanner - INFO - Scanning Windows Temp: C:\WINDOWS\Temp
+2026-03-16 22:16:36,455 - Scanner - INFO - Scanning Crash Dumps: C:\Users\devan\AppData\Local\CrashDumps
+2026-03-16 22:16:36,458 - Scanner - INFO - Scanning Recent Items: C:\Users\devan\AppData\Roaming\Microsoft\Windows\Recent
+2026-03-16 22:16:36,472 - Scanner - INFO - Scanning Windows Update Cache: C:\WINDOWS\SoftwareDistribution\Download
+2026-03-16 22:16:36,476 - Scanner - INFO - Scanning Windows Error Reporting (System): C:\ProgramData\Microsoft\Windows\WER\ReportArchive
+2026-03-16 22:16:36,477 - Scanner - INFO - Scanning Windows Prefetch: C:\WINDOWS\Prefetch
+2026-03-16 22:16:36,478 - Scanner - INFO - Scanning Thumbnail Cache: C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer
+2026-03-16 22:16:36,500 - Scanner - INFO - Scanning Icon Cache: C:\Users\devan\AppData\Local\IconCache.db
+2026-03-16 22:16:36,503 - Scanner - INFO - Scanning Font Cache: C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache
+2026-03-16 22:16:36,506 - Scanner - INFO - Scanning Windows Installer Patches: C:\WINDOWS\Installer\$PatchCache$
+2026-03-16 22:16:36,510 - Scanner - INFO - Scanning Windows Log Files: C:\WINDOWS\Logs
+2026-03-16 22:16:36,612 - Scanner - INFO - Scanning Windows Debug Dumps: C:\WINDOWS\Minidump
+2026-03-16 22:16:36,614 - Scanner - INFO - Scanning CBS Logs: C:\WINDOWS\Logs\CBS
+2026-03-16 22:16:36,618 - Scanner - INFO - Scanning Panther Logs: C:\WINDOWS\Panther
+2026-03-16 22:16:36,621 - Scanner - INFO - Scanning Chrome Cache: C:\Users\devan\AppData\Local\Google\Chrome\User Data\Default\Cache
+2026-03-16 22:16:37,218 - Scanner - INFO - Scanning Chrome Code Cache: C:\Users\devan\AppData\Local\Google\Chrome\User Data\Default\Code Cache
+2026-03-16 22:16:39,005 - Scanner - INFO - Scanning Chrome GPU Cache: C:\Users\devan\AppData\Local\Google\Chrome\User Data\ShaderCache
+2026-03-16 22:16:39,011 - Scanner - INFO - Scanning Chrome Service Worker: C:\Users\devan\AppData\Local\Google\Chrome\User Data\Default\Service Worker\CacheStorage
+2026-03-16 22:16:41,252 - Scanner - INFO - Scanning Edge Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+2026-03-16 22:16:41,255 - Scanner - INFO - Scanning Edge Code Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache
+2026-03-16 22:16:41,259 - Scanner - INFO - Scanning Edge GPU Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\ShaderCache
+2026-03-16 22:16:41,266 - Scanner - INFO - Scanning Pip Cache: C:\Users\devan\AppData\Local\pip\cache
+2026-03-16 22:16:41,271 - Scanner - INFO - Scanning NPM Cache: C:\Users\devan\AppData\Local\npm-cache
+2026-03-16 22:16:56,643 - Scanner - INFO - Scanning NVIDIA Shader Cache (DXCache): C:\Users\devan\AppData\Local\NVIDIA\DXCache
+2026-03-16 22:16:56,684 - Scanner - INFO - Scanning NVIDIA Shader Cache (GLCache): C:\Users\devan\AppData\Local\NVIDIA\GLCache
+2026-03-16 22:16:56,691 - Scanner - INFO - Scanning TypeScript Build Info: C:\Users\devan\AppData\Local\Microsoft\TypeScript
+2026-03-16 22:16:56,696 - Scanner - INFO - Scanning VS Code User Cache: C:\Users\devan\AppData\Roaming\Code\Cache
+2026-03-16 22:16:56,698 - Scanner - INFO - Scanning VS Code User CachedData: C:\Users\devan\AppData\Roaming\Code\CachedData
+2026-03-16 22:16:56,700 - Scanner - INFO - Scanning VS Code Logs: C:\Users\devan\AppData\Roaming\Code\logs
+2026-03-16 22:16:56,705 - Scanner - INFO - Scanning OneDrive Temp: C:\Users\devan\AppData\Local\Microsoft\OneDrive\logs
+2026-03-16 22:16:56,719 - Scanner - INFO - Scanning Steam HTML Cache: C:\Users\devan\AppData\Local\Steam\htmlcache
+2026-03-16 22:17:05,434 - Scanner - INFO - Scanning Package Cache: C:\ProgramData\Package Cache
+2026-03-16 22:17:05,444 - Scanner - INFO - Scanning Downloads Installer Leftovers: C:\Users\devan\Downloads
+2026-03-16 22:17:05,491 - Scanner - INFO - Scanning Temp Internet Files: C:\Users\devan\AppData\Local\Microsoft\Windows\INetCache
+2026-03-16 22:17:05,562 - Scanner - INFO - Scanning Windows Notifications: C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications
+2026-03-16 22:17:05,594 - Scanner - INFO - Scanning Windows Defender Scan Logs: C:\ProgramData\Microsoft\Windows Defender\Scans\History
+2026-03-16 22:17:05,621 - Scanner - INFO - Scanning USOShared Logs: C:\ProgramData\USOShared\Logs
+2026-03-16 22:17:05,632 - Scanner - INFO - Scanning Leftover: Zoom: C:\Users\devan\AppData\Local\Zoom
+2026-03-16 22:17:15,651 - Scanner - INFO - Scanning Leftover: zoom: C:\Users\devan\AppData\Local\zoom
+2026-03-16 22:17:19,281 - Scanner - INFO - Scanning Leftover: Adobe: C:\Users\devan\AppData\Local\Adobe
+2026-03-16 22:17:19,290 - Scanner - INFO - Scanning Leftover: EpicGamesLauncher: C:\Users\devan\AppData\Local\EpicGamesLauncher
+2026-03-16 22:17:20,074 - Scanner - INFO - Scanning Leftover (Roaming): Zoom: C:\Users\devan\AppData\Roaming\Zoom
+2026-03-16 22:17:22,623 - Scanner - INFO - Scanning Leftover (Roaming): zoom: C:\Users\devan\AppData\Roaming\zoom
+2026-03-16 22:17:23,742 - AICopilot - INFO - Co-Pilot | Intent: disk_usage (conf=5.5) | Entities: {} | Query: Show disk usage
+2026-03-16 22:17:24,025 - Scanner - INFO - Scanning Leftover (Roaming): Adobe: C:\Users\devan\AppData\Roaming\Adobe
+2026-03-16 22:17:28,115 - Scanner - INFO - Scanning D3DSCache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-16 22:17:28,136 - Scanner - INFO - Scanning Connected Devices Platform: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-16 22:17:28,144 - Scanner - INFO - Scanning Windows Defender Temp: C:\ProgramData\Microsoft\Windows Defender\LocalCopy
+2026-03-16 22:17:28,147 - Scanner - INFO - Scanning Recycle Bin (C:): C:\$Recycle.Bin
+2026-03-16 22:17:28,160 - Scanner - INFO - Scan complete. Found 35 active targets.
+2026-03-16 22:17:28,161 - Scanner - INFO - Potential freeable space: 5.34 GB
+2026-03-16 22:17:28,161 - Relocator - INFO - Scanning for relocatable advanced caches...
+2026-03-16 22:17:34,088 - CopilotMemory - INFO - Feedback logged: 47db7b8c-75d9-4b -> rating=1
+2026-03-16 22:17:50,700 - Relocator - DEBUG - Found relocatable NPM Cache sized 281.00 MB
+2026-03-16 22:17:50,701 - DevAnalyzer - INFO - Scanning for developer environments...
+2026-03-16 22:17:50,705 - DeepScanner - INFO - Scanning for large files / anomalies...
+2026-03-16 22:17:50,707 - SecurityScanner - INFO - Scanning Autostart persistence (Startup folder)
+2026-03-16 22:17:52,093 - DigitalTwin - INFO - Digital Twin captured state: CPU 0.0%, RAM 14.48GB
+2026-03-16 22:17:53,393 - DigitalTwin - INFO - Digital Twin tracked: Chrome usage is 1512.22 MB
+2026-03-16 22:17:53,889 - DigitalTwin - INFO - Digital Twin tracked: Discord usage is 506.62 MB
+2026-03-16 22:17:54,808 - DigitalTwin - INFO - Digital Twin tracked: VS Code usage is 318.89 MB
+2026-03-16 22:17:54,974 - DigitalTwin - INFO - Digital Twin tracked: NVIDIA usage is 3.50 MB
+2026-03-16 22:17:57,485 - DigitalTwin - INFO - Digital Twin tracked: Steam usage is 2005.92 MB
+2026-03-16 22:17:57,685 - StorageTracker - INFO - Storage telemetry snapshot recorded.
+2026-03-16 22:18:00,483 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-16 22:18:00,484 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-16 22:18:10,066 - AICopilot - INFO - Co-Pilot | Intent: disk_usage (conf=1.0) | Entities: {'tab': 'advisor'} | Query: demostraiate disk c
+2026-03-16 22:18:26,170 - AICopilot - INFO - Co-Pilot | Intent: health_check (conf=2.0) | Entities: {'tab': 'health'} | Query: c health
+2026-03-16 22:19:33,501 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
+2026-03-16 22:20:29,629 - SemanticSearch - INFO - Loading Semantic Models into CUDA...
+2026-03-16 22:20:58,717 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 22:21:15,403 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 22:21:46,652 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 22:21:53,493 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 22:21:56,030 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 22:46:10,075 - StorageOptimizer - INFO - Logger initialized.
+2026-03-16 22:46:13,154 - StorageOptimizer - INFO - Logger initialized.
+2026-03-16 22:46:26,710 - StorageOptimizer - INFO - Logger initialized.
+2026-03-16 22:46:26,713 - Scanner - INFO - Starting comprehensive storage scan...
+2026-03-16 22:46:26,713 - Scanner - INFO - Taking process snapshot for safety checks...
+2026-03-16 22:46:28,920 - Scanner - INFO - Detected 87 running processes
+2026-03-16 22:46:28,921 - Scanner - INFO - Scanning User Temp: C:\Users\devan\AppData\Local\Temp
+2026-03-16 22:46:29,246 - Scanner - INFO - Scanning Windows Temp: C:\WINDOWS\Temp
+2026-03-16 22:46:29,281 - Scanner - INFO - Scanning Crash Dumps: C:\Users\devan\AppData\Local\CrashDumps
+2026-03-16 22:46:29,286 - Scanner - INFO - Scanning Windows Update Cache: C:\WINDOWS\SoftwareDistribution\Download
+2026-03-16 22:46:29,294 - Scanner - INFO - Scanning Windows Error Reporting (System): C:\ProgramData\Microsoft\Windows\WER\ReportArchive
+2026-03-16 22:46:29,295 - Scanner - INFO - Scanning Thumbnail Cache: C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer
+2026-03-16 22:46:29,308 - Scanner - INFO - Scanning Icon Cache: C:\Users\devan\AppData\Local\IconCache.db
+2026-03-16 22:46:29,312 - Scanner - INFO - Scanning Windows Installer Patch Cache: C:\WINDOWS\Installer\$PatchCache$
+2026-03-16 22:46:29,314 - Scanner - INFO - Scanning Windows Debug Dumps: C:\WINDOWS\Minidump
+2026-03-16 22:46:29,315 - Scanner - INFO - Scanning CBS Logs: C:\WINDOWS\Logs\CBS
+2026-03-16 22:46:29,323 - Scanner - INFO - Scanning Panther Logs: C:\WINDOWS\Panther
+2026-03-16 22:46:29,326 - Scanner - INFO - Skipping 'Chrome Cache' — Chrome is running
+2026-03-16 22:46:29,327 - Scanner - INFO - Skipping 'Chrome Code Cache' — Chrome is running
+2026-03-16 22:46:29,328 - Scanner - INFO - Skipping 'Chrome GPU Cache' — Chrome is running
+2026-03-16 22:46:29,329 - Scanner - INFO - Skipping 'Chrome Service Worker Cache' — Chrome is running
+2026-03-16 22:46:29,330 - Scanner - INFO - Scanning Edge Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+2026-03-16 22:46:29,335 - Scanner - INFO - Scanning Edge Code Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache
+2026-03-16 22:46:29,342 - Scanner - INFO - Scanning Edge GPU Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\ShaderCache
+2026-03-16 22:46:29,348 - Scanner - INFO - Scanning Pip Cache: C:\Users\devan\AppData\Local\pip\cache
+2026-03-16 22:46:29,360 - Scanner - INFO - Scanning NPM Cache: C:\Users\devan\AppData\Local\npm-cache
+2026-03-16 22:46:50,163 - Scanner - INFO - Scanning NVIDIA Shader Cache (DX): C:\Users\devan\AppData\Local\NVIDIA\DXCache
+2026-03-16 22:46:50,195 - Scanner - INFO - Scanning NVIDIA Shader Cache (GL): C:\Users\devan\AppData\Local\NVIDIA\GLCache
+2026-03-16 22:46:50,212 - Scanner - INFO - Scanning TypeScript Build Info: C:\Users\devan\AppData\Local\Microsoft\TypeScript
+2026-03-16 22:46:50,219 - Scanner - INFO - Scanning VS Code User Cache: C:\Users\devan\AppData\Roaming\Code\Cache
+2026-03-16 22:46:50,224 - Scanner - INFO - Scanning VS Code User CachedData: C:\Users\devan\AppData\Roaming\Code\CachedData
+2026-03-16 22:46:50,233 - Scanner - INFO - Scanning VS Code Logs: C:\Users\devan\AppData\Roaming\Code\logs
+2026-03-16 22:46:50,239 - Scanner - INFO - Scanning OneDrive Logs: C:\Users\devan\AppData\Local\Microsoft\OneDrive\logs
+2026-03-16 22:46:50,247 - Scanner - INFO - Scanning Steam HTML Cache: C:\Users\devan\AppData\Local\Steam\htmlcache
+2026-03-16 22:46:56,034 - Scanner - INFO - Scanning Downloads Installer Leftovers: C:\Users\devan\Downloads
+2026-03-16 22:46:56,036 - Scanner - INFO - Scanning Temp Internet Files: C:\Users\devan\AppData\Local\Microsoft\Windows\INetCache
+2026-03-16 22:46:56,049 - Scanner - INFO - Scanning Windows Notifications: C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications
+2026-03-16 22:46:56,097 - Scanner - INFO - Scanning USOShared Logs: C:\ProgramData\USOShared\Logs
+2026-03-16 22:46:56,110 - Scanner - INFO - Scanning D3DSCache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-16 22:46:56,148 - Scanner - INFO - Scanning Connected Devices Platform: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-16 22:46:56,170 - Scanner - INFO - Scanning Windows Defender Temp: C:\ProgramData\Microsoft\Windows Defender\LocalCopy
+2026-03-16 22:46:56,179 - Scanner - INFO - Skipping leftover 'Zoom' — app is currently running
+2026-03-16 22:46:56,182 - Scanner - INFO - Skipping leftover 'Zoom' — app is currently running
+2026-03-16 22:46:56,184 - Scanner - INFO - Skipping leftover 'zoom' — app is currently running
+2026-03-16 22:46:56,185 - Scanner - INFO - Skipping leftover 'zoom' — app is currently running
+2026-03-16 22:47:03,383 - Scanner - INFO - Scan complete. Found 20 active targets.
+2026-03-16 22:47:03,383 - Scanner - INFO - Potential freeable space: 3.12 GB
+2026-03-16 22:47:03,384 - Scanner - INFO - Skipped 4 targets (apps running): Chrome Cache, Chrome Code Cache, Chrome GPU Cache, Chrome Service Worker Cache
+2026-03-16 23:03:44,102 - StorageOptimizer - INFO - Logger initialized.
+2026-03-16 23:03:44,240 - AppSettings - INFO - Settings loaded from C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:04:41,034 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-16 23:04:47,800 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:04:47,836 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:04:47,857 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:04:47,939 - CopilotMemory - INFO - CopilotMemory database tables verified.
+2026-03-16 23:04:47,940 - CopilotMemory - INFO - CopilotMemory initialized | session=9ca6a8cf-65e | db=C:\Users\devan\AppData\Local\StorageOptimizer\copilot_memory.db
+2026-03-16 23:04:48,035 - CopilotBrain - INFO - No brain file found. Starting fresh.
+2026-03-16 23:04:48,037 - CopilotBrain - INFO - Active intents rebuilt: 25 total (25 base + 0 new)
+2026-03-16 23:04:48,037 - CopilotBrain - INFO - CopilotBrain initialized | brain_file=C:\Users\devan\AppData\Roaming\StorageOptimizer\copilot_brain.json
+2026-03-16 23:04:48,038 - AICopilot - INFO - AI Copilot v3 initialized (self-improving reasoning engine)
+2026-03-16 23:10:54,974 - Scanner - INFO - Starting comprehensive storage scan...
+2026-03-16 23:10:54,975 - Scanner - INFO - Taking process snapshot for safety checks...
+2026-03-16 23:10:56,079 - Scanner - INFO - Detected 87 running processes
+2026-03-16 23:10:56,080 - Scanner - INFO - Scanning User Temp: C:\Users\devan\AppData\Local\Temp
+2026-03-16 23:10:56,351 - Scanner - INFO - Scanning Windows Temp: C:\WINDOWS\Temp
+2026-03-16 23:10:56,381 - Scanner - INFO - Scanning Crash Dumps: C:\Users\devan\AppData\Local\CrashDumps
+2026-03-16 23:10:56,385 - Scanner - INFO - Scanning Windows Update Cache: C:\WINDOWS\SoftwareDistribution\Download
+2026-03-16 23:10:56,390 - Scanner - INFO - Scanning Windows Error Reporting (System): C:\ProgramData\Microsoft\Windows\WER\ReportArchive
+2026-03-16 23:10:56,392 - Scanner - INFO - Scanning Thumbnail Cache: C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer
+2026-03-16 23:10:56,401 - Scanner - INFO - Scanning Icon Cache: C:\Users\devan\AppData\Local\IconCache.db
+2026-03-16 23:10:56,407 - Scanner - INFO - Scanning Font Cache: C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache
+2026-03-16 23:10:56,414 - Scanner - INFO - Scanning Windows Installer Patch Cache: C:\WINDOWS\Installer\$PatchCache$
+2026-03-16 23:10:56,416 - Scanner - INFO - Scanning Windows Debug Dumps: C:\WINDOWS\Minidump
+2026-03-16 23:10:56,419 - Scanner - INFO - Scanning CBS Logs: C:\WINDOWS\Logs\CBS
+2026-03-16 23:10:56,429 - Scanner - INFO - Scanning Panther Logs: C:\WINDOWS\Panther
+2026-03-16 23:10:56,433 - Scanner - INFO - Skipping 'Chrome Cache' — Chrome is running
+2026-03-16 23:10:56,436 - Scanner - INFO - Skipping 'Chrome Code Cache' — Chrome is running
+2026-03-16 23:10:56,438 - Scanner - INFO - Skipping 'Chrome GPU Cache' — Chrome is running
+2026-03-16 23:10:56,440 - Scanner - INFO - Skipping 'Chrome Service Worker Cache' — Chrome is running
+2026-03-16 23:10:56,443 - Scanner - INFO - Scanning Edge Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+2026-03-16 23:10:56,447 - Scanner - INFO - Scanning Edge Code Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache
+2026-03-16 23:10:56,452 - Scanner - INFO - Scanning Edge GPU Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\ShaderCache
+2026-03-16 23:10:56,464 - Scanner - INFO - Scanning Pip Cache: C:\Users\devan\AppData\Local\pip\cache
+2026-03-16 23:10:56,470 - Scanner - INFO - Scanning NPM Cache: C:\Users\devan\AppData\Local\npm-cache
+2026-03-16 23:11:18,154 - Scanner - INFO - Scanning NVIDIA Shader Cache (DX): C:\Users\devan\AppData\Local\NVIDIA\DXCache
+2026-03-16 23:11:18,166 - Scanner - INFO - Scanning NVIDIA Shader Cache (GL): C:\Users\devan\AppData\Local\NVIDIA\GLCache
+2026-03-16 23:11:18,170 - Scanner - INFO - Scanning TypeScript Build Info: C:\Users\devan\AppData\Local\Microsoft\TypeScript
+2026-03-16 23:11:18,172 - Scanner - INFO - Scanning VS Code User Cache: C:\Users\devan\AppData\Roaming\Code\Cache
+2026-03-16 23:11:18,173 - Scanner - INFO - Scanning VS Code User CachedData: C:\Users\devan\AppData\Roaming\Code\CachedData
+2026-03-16 23:11:18,174 - Scanner - INFO - Scanning VS Code Logs: C:\Users\devan\AppData\Roaming\Code\logs
+2026-03-16 23:11:18,177 - Scanner - INFO - Scanning OneDrive Logs: C:\Users\devan\AppData\Local\Microsoft\OneDrive\logs
+2026-03-16 23:11:18,180 - Scanner - INFO - Scanning Steam HTML Cache: C:\Users\devan\AppData\Local\Steam\htmlcache
+2026-03-16 23:11:19,911 - Scanner - INFO - Scanning Downloads Installer Leftovers: C:\Users\devan\Downloads
+2026-03-16 23:11:19,912 - Scanner - INFO - Scanning Temp Internet Files: C:\Users\devan\AppData\Local\Microsoft\Windows\INetCache
+2026-03-16 23:11:19,917 - Scanner - INFO - Scanning Windows Notifications: C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications
+2026-03-16 23:11:19,930 - Scanner - INFO - Scanning Windows Defender Scan Logs: C:\ProgramData\Microsoft\Windows Defender\Scans\History
+2026-03-16 23:11:19,948 - Scanner - INFO - Scanning USOShared Logs: C:\ProgramData\USOShared\Logs
+2026-03-16 23:11:19,953 - Scanner - INFO - Scanning D3DSCache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-16 23:11:19,968 - Scanner - INFO - Scanning Connected Devices Platform: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-16 23:11:19,975 - Scanner - INFO - Scanning Windows Defender Temp: C:\ProgramData\Microsoft\Windows Defender\LocalCopy
+2026-03-16 23:11:19,981 - Scanner - INFO - Skipping leftover 'Zoom' — app is currently running
+2026-03-16 23:11:19,981 - Scanner - INFO - Skipping leftover 'Zoom' — app is currently running
+2026-03-16 23:11:19,982 - Scanner - INFO - Skipping leftover 'zoom' — app is currently running
+2026-03-16 23:11:19,983 - Scanner - INFO - Skipping leftover 'zoom' — app is currently running
+2026-03-16 23:11:22,499 - Scanner - INFO - Scan complete. Found 21 active targets.
+2026-03-16 23:11:22,499 - Scanner - INFO - Potential freeable space: 3.02 GB
+2026-03-16 23:11:22,502 - Scanner - INFO - Skipped 4 targets (apps running): Chrome Cache, Chrome Code Cache, Chrome GPU Cache, Chrome Service Worker Cache
+2026-03-16 23:11:22,502 - Relocator - INFO - Scanning for relocatable advanced caches...
+2026-03-16 23:11:52,545 - Relocator - DEBUG - Found relocatable NPM Cache sized 281.00 MB
+2026-03-16 23:11:52,553 - DevAnalyzer - INFO - Scanning for developer environments...
+2026-03-16 23:11:52,565 - DeepScanner - INFO - Scanning for large files / anomalies...
+2026-03-16 23:11:52,575 - SecurityScanner - INFO - Scanning Autostart persistence (Startup folder)
+2026-03-16 23:11:52,742 - DigitalTwin - INFO - Digital Twin captured state: CPU 100.0%, RAM 15.12GB
+2026-03-16 23:11:54,392 - DigitalTwin - INFO - Digital Twin tracked: Chrome usage is 1528.16 MB
+2026-03-16 23:11:54,938 - DigitalTwin - INFO - Digital Twin tracked: Discord usage is 506.62 MB
+2026-03-16 23:11:55,296 - DigitalTwin - INFO - Digital Twin tracked: VS Code usage is 318.89 MB
+2026-03-16 23:11:55,389 - DigitalTwin - INFO - Digital Twin tracked: NVIDIA usage is 3.50 MB
+2026-03-16 23:11:56,380 - DigitalTwin - INFO - Digital Twin tracked: Steam usage is 2005.92 MB
+2026-03-16 23:11:56,561 - StorageTracker - INFO - Storage telemetry snapshot recorded.
+2026-03-16 23:11:58,176 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-16 23:11:58,177 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-16 23:12:39,424 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
+2026-03-16 23:15:38,062 - StorageOptimizer - INFO - Logger initialized.
+2026-03-16 23:15:38,148 - AppSettings - INFO - Settings loaded from C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:15:55,930 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-16 23:15:58,901 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:15:58,916 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:15:58,924 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:15:59,053 - CopilotMemory - INFO - CopilotMemory database tables verified.
+2026-03-16 23:15:59,053 - CopilotMemory - INFO - CopilotMemory initialized | session=add4b5c7-dfd | db=C:\Users\devan\AppData\Local\StorageOptimizer\copilot_memory.db
+2026-03-16 23:15:59,149 - CopilotBrain - INFO - No brain file found. Starting fresh.
+2026-03-16 23:15:59,150 - CopilotBrain - INFO - Active intents rebuilt: 25 total (25 base + 0 new)
+2026-03-16 23:15:59,150 - CopilotBrain - INFO - CopilotBrain initialized | brain_file=C:\Users\devan\AppData\Roaming\StorageOptimizer\copilot_brain.json
+2026-03-16 23:15:59,150 - AICopilot - INFO - AI Copilot v3 initialized (self-improving reasoning engine)
+2026-03-16 23:20:07,005 - StorageOptimizer - INFO - Logger initialized.
+2026-03-16 23:20:07,042 - AppSettings - INFO - Settings loaded from C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:20:12,224 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-16 23:20:12,988 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:20:12,993 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:20:12,996 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-16 23:20:13,006 - CopilotMemory - INFO - CopilotMemory database tables verified.
+2026-03-16 23:20:13,006 - CopilotMemory - INFO - CopilotMemory initialized | session=c111a38e-6ce | db=C:\Users\devan\AppData\Local\StorageOptimizer\copilot_memory.db
+2026-03-16 23:20:13,008 - CopilotBrain - INFO - No brain file found. Starting fresh.
+2026-03-16 23:20:13,009 - CopilotBrain - INFO - Active intents rebuilt: 25 total (25 base + 0 new)
+2026-03-16 23:20:13,009 - CopilotBrain - INFO - CopilotBrain initialized | brain_file=C:\Users\devan\AppData\Roaming\StorageOptimizer\copilot_brain.json
+2026-03-16 23:20:13,009 - AICopilot - INFO - AI Copilot v3 initialized (self-improving reasoning engine)
+2026-03-16 23:20:53,075 - Scanner - INFO - Starting comprehensive storage scan...
+2026-03-16 23:20:53,076 - Scanner - INFO - Taking process snapshot for safety checks...
+2026-03-16 23:20:53,868 - Scanner - INFO - Detected 85 running processes
+2026-03-16 23:20:53,868 - Scanner - INFO - Scanning User Temp: C:\Users\devan\AppData\Local\Temp
+2026-03-16 23:20:54,083 - Scanner - INFO - Scanning Windows Temp: C:\WINDOWS\Temp
+2026-03-16 23:20:54,104 - Scanner - INFO - Scanning Crash Dumps: C:\Users\devan\AppData\Local\CrashDumps
+2026-03-16 23:20:54,108 - Scanner - INFO - Scanning Windows Update Cache: C:\WINDOWS\SoftwareDistribution\Download
+2026-03-16 23:20:54,110 - Scanner - INFO - Scanning Windows Error Reporting (System): C:\ProgramData\Microsoft\Windows\WER\ReportArchive
+2026-03-16 23:20:54,111 - Scanner - INFO - Scanning Thumbnail Cache: C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer
+2026-03-16 23:20:54,119 - Scanner - INFO - Scanning Icon Cache: C:\Users\devan\AppData\Local\IconCache.db
+2026-03-16 23:20:54,121 - Scanner - INFO - Scanning Font Cache: C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache
+2026-03-16 23:20:54,125 - Scanner - INFO - Scanning Windows Installer Patch Cache: C:\WINDOWS\Installer\$PatchCache$
+2026-03-16 23:20:54,126 - Scanner - INFO - Scanning Windows Debug Dumps: C:\WINDOWS\Minidump
+2026-03-16 23:20:54,128 - Scanner - INFO - Scanning CBS Logs: C:\WINDOWS\Logs\CBS
+2026-03-16 23:20:54,132 - Scanner - INFO - Scanning Panther Logs: C:\WINDOWS\Panther
+2026-03-16 23:20:54,134 - Scanner - INFO - Skipping 'Chrome Cache' — Chrome is running
+2026-03-16 23:20:54,135 - Scanner - INFO - Skipping 'Chrome Code Cache' — Chrome is running
+2026-03-16 23:20:54,136 - Scanner - INFO - Skipping 'Chrome GPU Cache' — Chrome is running
+2026-03-16 23:20:54,136 - Scanner - INFO - Skipping 'Chrome Service Worker Cache' — Chrome is running
+2026-03-16 23:20:54,137 - Scanner - INFO - Scanning Edge Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+2026-03-16 23:20:54,139 - Scanner - INFO - Scanning Edge Code Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache
+2026-03-16 23:20:54,141 - Scanner - INFO - Scanning Edge GPU Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\ShaderCache
+2026-03-16 23:20:54,144 - Scanner - INFO - Scanning Pip Cache: C:\Users\devan\AppData\Local\pip\cache
+2026-03-16 23:20:54,147 - Scanner - INFO - Scanning NPM Cache: C:\Users\devan\AppData\Local\npm-cache
+2026-03-16 23:21:05,710 - Scanner - INFO - Scanning NVIDIA Shader Cache (DX): C:\Users\devan\AppData\Local\NVIDIA\DXCache
+2026-03-16 23:21:05,718 - Scanner - INFO - Scanning NVIDIA Shader Cache (GL): C:\Users\devan\AppData\Local\NVIDIA\GLCache
+2026-03-16 23:21:05,721 - Scanner - INFO - Scanning TypeScript Build Info: C:\Users\devan\AppData\Local\Microsoft\TypeScript
+2026-03-16 23:21:05,722 - Scanner - INFO - Scanning VS Code User Cache: C:\Users\devan\AppData\Roaming\Code\Cache
+2026-03-16 23:21:05,723 - Scanner - INFO - Scanning VS Code User CachedData: C:\Users\devan\AppData\Roaming\Code\CachedData
+2026-03-16 23:21:05,724 - Scanner - INFO - Scanning VS Code Logs: C:\Users\devan\AppData\Roaming\Code\logs
+2026-03-16 23:21:05,727 - Scanner - INFO - Scanning OneDrive Logs: C:\Users\devan\AppData\Local\Microsoft\OneDrive\logs
+2026-03-16 23:21:05,730 - Scanner - INFO - Scanning Steam HTML Cache: C:\Users\devan\AppData\Local\Steam\htmlcache
+2026-03-16 23:21:07,220 - Scanner - INFO - Scanning Downloads Installer Leftovers: C:\Users\devan\Downloads
+2026-03-16 23:21:07,221 - Scanner - INFO - Scanning Temp Internet Files: C:\Users\devan\AppData\Local\Microsoft\Windows\INetCache
+2026-03-16 23:21:07,226 - Scanner - INFO - Scanning Windows Notifications: C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications
+2026-03-16 23:21:07,236 - Scanner - INFO - Scanning Windows Defender Scan Logs: C:\ProgramData\Microsoft\Windows Defender\Scans\History
+2026-03-16 23:21:07,249 - Scanner - INFO - Scanning USOShared Logs: C:\ProgramData\USOShared\Logs
+2026-03-16 23:21:07,253 - Scanner - INFO - Scanning D3DSCache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-16 23:21:07,263 - Scanner - INFO - Scanning Connected Devices Platform: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-16 23:21:07,268 - Scanner - INFO - Scanning Windows Defender Temp: C:\ProgramData\Microsoft\Windows Defender\LocalCopy
+2026-03-16 23:21:10,172 - Scanner - INFO - Skipping leftover 'Zoom' — appears still installed in C:\Users\devan\AppData\Roaming
+2026-03-16 23:21:13,499 - Scanner - INFO - Skipping leftover 'zoom' — appears still installed in C:\Users\devan\AppData\Roaming
+2026-03-16 23:21:16,351 - Scanner - INFO - Scan complete. Found 23 active targets.
+2026-03-16 23:21:16,351 - Scanner - INFO - Potential freeable space: 3.08 GB
+2026-03-16 23:21:16,354 - Scanner - INFO - Skipped 4 targets (apps running): Chrome Cache, Chrome Code Cache, Chrome GPU Cache, Chrome Service Worker Cache
+2026-03-16 23:21:16,355 - Relocator - INFO - Scanning for relocatable advanced caches...
+2026-03-16 23:21:33,520 - Relocator - DEBUG - Found relocatable NPM Cache sized 281.00 MB
+2026-03-16 23:21:33,522 - DevAnalyzer - INFO - Scanning for developer environments...
+2026-03-16 23:21:33,524 - DeepScanner - INFO - Scanning for large files / anomalies...
+2026-03-16 23:21:33,525 - SecurityScanner - INFO - Scanning Autostart persistence (Startup folder)
+2026-03-16 23:21:33,682 - DigitalTwin - INFO - Digital Twin captured state: CPU 0.0%, RAM 13.33GB
+2026-03-16 23:21:34,370 - DigitalTwin - INFO - Digital Twin tracked: Chrome usage is 1528.57 MB
+2026-03-16 23:21:34,497 - DigitalTwin - INFO - Digital Twin tracked: Discord usage is 506.62 MB
+2026-03-16 23:21:34,690 - DigitalTwin - INFO - Digital Twin tracked: VS Code usage is 318.89 MB
+2026-03-16 23:21:34,751 - DigitalTwin - INFO - Digital Twin tracked: NVIDIA usage is 3.50 MB
+2026-03-16 23:21:35,313 - DigitalTwin - INFO - Digital Twin tracked: Steam usage is 2005.92 MB
+2026-03-16 23:21:35,374 - StorageTracker - INFO - Storage telemetry snapshot recorded.
+2026-03-16 23:21:35,551 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-16 23:21:35,551 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-16 23:22:00,147 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
+2026-03-16 23:38:44,120 - Cleaner - INFO - Creating System Restore Point: Pre-Optimization State...
+2026-03-16 23:39:05,053 - Cleaner - INFO - Restore point created successfully.
+2026-03-16 23:39:05,053 - Cleaner - INFO - Starting cleanup (Dry Run: False)
+2026-03-16 23:39:05,054 - Cleaner - INFO - Cleaning: CBS Logs -> C:\WINDOWS\Logs\CBS
+2026-03-16 23:39:05,055 - Cleaner - INFO - Cleaning: C:\WINDOWS\Logs\CBS (Dry Run: False)
+2026-03-16 23:39:05,702 - Cleaner - INFO - Cleaning: Connected Devices Platform -> C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-16 23:39:05,704 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform (Dry Run: False)
+2026-03-16 23:39:05,865 - Cleaner - DEBUG - Could not remove directory: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform\00c514d2dc349899
+2026-03-16 23:39:06,225 - Cleaner - INFO - Cleaning: Crash Dumps -> C:\Users\devan\AppData\Local\CrashDumps
+2026-03-16 23:39:06,226 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\CrashDumps (Dry Run: False)
+2026-03-16 23:39:06,320 - Cleaner - INFO - Cleaning: D3DSCache -> C:\Users\devan\AppData\Local\D3DSCache
+2026-03-16 23:39:06,322 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\D3DSCache (Dry Run: False)
+2026-03-16 23:39:06,748 - Cleaner - INFO - Cleaning: Font Cache -> C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache
+2026-03-16 23:39:06,748 - Cleaner - INFO - Cleaning: C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache (Dry Run: False)
+2026-03-16 23:39:06,812 - Cleaner - INFO - Cleaning: Icon Cache -> C:\Users\devan\AppData\Local\IconCache.db
+2026-03-16 23:39:06,813 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\IconCache.db (Dry Run: False)
+2026-03-16 23:39:06,861 - Cleaner - INFO - Cleaning: Leftover (Roaming): Adobe -> C:\Users\devan\AppData\Roaming\Adobe
+2026-03-16 23:39:07,614 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Roaming\Adobe (Dry Run: False)
+2026-03-16 23:39:12,739 - Cleaner - DEBUG - SKIPPED dir (contains critical files): C:\Users\devan\AppData\Roaming\Adobe\UXP
+2026-03-16 23:39:12,739 - Cleaner - INFO - Cleaning: NPM Cache -> C:\Users\devan\AppData\Local\npm-cache
+2026-03-16 23:39:12,740 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\npm-cache (Dry Run: False)
+2026-03-16 23:39:56,222 - Cleaner - INFO - Cleaning: Panther Logs -> C:\WINDOWS\Panther
+2026-03-16 23:39:56,222 - Cleaner - INFO - Cleaning: C:\WINDOWS\Panther (Dry Run: False)
+2026-03-16 23:39:56,259 - Cleaner - INFO - Cleaning: Steam HTML Cache -> C:\Users\devan\AppData\Local\Steam\htmlcache
+2026-03-16 23:39:56,870 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Steam\htmlcache (Dry Run: False)
+2026-03-16 23:39:58,627 - Cleaner - DEBUG - SKIPPED dir (contains critical files): C:\Users\devan\AppData\Local\Steam\htmlcache\Default
+2026-03-16 23:39:59,413 - Cleaner - INFO - Cleaning: Temp Internet Files -> C:\Users\devan\AppData\Local\Microsoft\Windows\INetCache
+2026-03-16 23:39:59,413 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Microsoft\Windows\INetCache (Dry Run: False)
+2026-03-16 23:39:59,747 - Cleaner - INFO - Cleaning: Thumbnail Cache -> C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer
+2026-03-16 23:39:59,747 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer (Dry Run: False)
+2026-03-16 23:40:01,137 - Cleaner - INFO - Cleaning: USOShared Logs -> C:\ProgramData\USOShared\Logs
+2026-03-16 23:40:01,138 - Cleaner - INFO - Cleaning: C:\ProgramData\USOShared\Logs (Dry Run: False)
+2026-03-16 23:40:01,206 - Cleaner - INFO - Cleaning: User Temp -> C:\Users\devan\AppData\Local\Temp
+2026-03-16 23:40:01,206 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Temp (Dry Run: False)
+2026-03-16 23:40:04,585 - Cleaner - INFO - Cleaning: Windows Defender Scan Logs -> C:\ProgramData\Microsoft\Windows Defender\Scans\History
+2026-03-16 23:40:04,586 - Cleaner - INFO - Cleaning: C:\ProgramData\Microsoft\Windows Defender\Scans\History (Dry Run: False)
+2026-03-16 23:40:04,621 - Cleaner - DEBUG - Could not remove directory: C:\ProgramData\Microsoft\Windows Defender\Scans\History\CacheManager
+2026-03-16 23:40:04,643 - Cleaner - DEBUG - Could not remove directory: C:\ProgramData\Microsoft\Windows Defender\Scans\History\LTStore
+2026-03-16 23:40:04,665 - Cleaner - DEBUG - Could not remove directory: C:\ProgramData\Microsoft\Windows Defender\Scans\History\RemCheck
+2026-03-16 23:40:04,709 - Cleaner - DEBUG - Could not remove directory: C:\ProgramData\Microsoft\Windows Defender\Scans\History\ReportLatency
+2026-03-16 23:40:04,748 - Cleaner - DEBUG - Could not remove directory: C:\ProgramData\Microsoft\Windows Defender\Scans\History\Results
+2026-03-16 23:40:04,791 - Cleaner - DEBUG - Could not remove directory: C:\ProgramData\Microsoft\Windows Defender\Scans\History\Service
+2026-03-16 23:40:04,810 - Cleaner - DEBUG - Could not remove directory: C:\ProgramData\Microsoft\Windows Defender\Scans\History\Store
+2026-03-16 23:40:04,810 - Cleaner - INFO - Cleaning: Windows Notifications -> C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications
+2026-03-16 23:40:04,811 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications (Dry Run: False)
+2026-03-16 23:40:05,880 - Cleaner - DEBUG - Could not delete (permission denied): C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications\wpndatabase.db-shm
+2026-03-16 23:40:05,984 - Cleaner - INFO - Cleaning: Windows Temp -> C:\WINDOWS\Temp
+2026-03-16 23:40:05,985 - Cleaner - INFO - Cleaning: C:\WINDOWS\Temp (Dry Run: False)
+2026-03-16 23:40:11,144 - Cleaner - INFO - Cleaning: Windows Update Cache -> C:\WINDOWS\SoftwareDistribution\Download
+2026-03-16 23:40:11,145 - Cleaner - INFO - Cleaning: C:\WINDOWS\SoftwareDistribution\Download (Dry Run: False)
+2026-03-16 23:40:11,472 - Cleaner - INFO - Cleanup complete. Freed: 2.17 GB
+2026-03-16 23:40:11,472 - Cleaner - INFO - Cleaned: 234, Failed: 25, Skipped: 0
+2026-03-16 23:40:11,517 - Scanner - INFO - Starting comprehensive storage scan...
+2026-03-16 23:40:11,519 - Scanner - INFO - Taking process snapshot for safety checks...
+2026-03-16 23:40:12,682 - Scanner - INFO - Detected 84 running processes
+2026-03-16 23:40:12,682 - Scanner - INFO - Scanning User Temp: C:\Users\devan\AppData\Local\Temp
+2026-03-16 23:40:12,691 - Scanner - INFO - Scanning Windows Temp: C:\WINDOWS\Temp
+2026-03-16 23:40:12,694 - Scanner - INFO - Scanning Crash Dumps: C:\Users\devan\AppData\Local\CrashDumps
+2026-03-16 23:40:12,696 - Scanner - INFO - Scanning Windows Update Cache: C:\WINDOWS\SoftwareDistribution\Download
+2026-03-16 23:40:12,698 - Scanner - INFO - Scanning Windows Error Reporting (System): C:\ProgramData\Microsoft\Windows\WER\ReportArchive
+2026-03-16 23:40:12,699 - Scanner - INFO - Scanning Thumbnail Cache: C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer
+2026-03-16 23:40:12,702 - Scanner - INFO - Scanning Font Cache: C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache
+2026-03-16 23:40:12,705 - Scanner - INFO - Scanning Windows Installer Patch Cache: C:\WINDOWS\Installer\$PatchCache$
+2026-03-16 23:40:12,707 - Scanner - INFO - Scanning Windows Debug Dumps: C:\WINDOWS\Minidump
+2026-03-16 23:40:12,708 - Scanner - INFO - Scanning CBS Logs: C:\WINDOWS\Logs\CBS
+2026-03-16 23:40:12,711 - Scanner - INFO - Scanning Panther Logs: C:\WINDOWS\Panther
+2026-03-16 23:40:12,713 - Scanner - INFO - Skipping 'Chrome Cache' — Chrome is running
+2026-03-16 23:40:12,714 - Scanner - INFO - Skipping 'Chrome Code Cache' — Chrome is running
+2026-03-16 23:40:12,715 - Scanner - INFO - Skipping 'Chrome GPU Cache' — Chrome is running
+2026-03-16 23:40:12,716 - Scanner - INFO - Skipping 'Chrome Service Worker Cache' — Chrome is running
+2026-03-16 23:40:12,718 - Scanner - INFO - Scanning Edge Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+2026-03-16 23:40:12,720 - Scanner - INFO - Scanning Edge Code Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache
+2026-03-16 23:40:12,723 - Scanner - INFO - Scanning Edge GPU Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\ShaderCache
+2026-03-16 23:40:12,728 - Scanner - INFO - Scanning Pip Cache: C:\Users\devan\AppData\Local\pip\cache
+2026-03-16 23:40:12,732 - Scanner - INFO - Scanning NPM Cache: C:\Users\devan\AppData\Local\npm-cache
+2026-03-16 23:40:12,738 - Scanner - INFO - Scanning NVIDIA Shader Cache (DX): C:\Users\devan\AppData\Local\NVIDIA\DXCache
+2026-03-16 23:40:12,756 - Scanner - INFO - Scanning NVIDIA Shader Cache (GL): C:\Users\devan\AppData\Local\NVIDIA\GLCache
+2026-03-16 23:40:12,763 - Scanner - INFO - Scanning TypeScript Build Info: C:\Users\devan\AppData\Local\Microsoft\TypeScript
+2026-03-16 23:40:12,766 - Scanner - INFO - Scanning VS Code User Cache: C:\Users\devan\AppData\Roaming\Code\Cache
+2026-03-16 23:40:12,769 - Scanner - INFO - Scanning VS Code User CachedData: C:\Users\devan\AppData\Roaming\Code\CachedData
+2026-03-16 23:40:12,773 - Scanner - INFO - Scanning VS Code Logs: C:\Users\devan\AppData\Roaming\Code\logs
+2026-03-16 23:40:12,777 - Scanner - INFO - Scanning OneDrive Logs: C:\Users\devan\AppData\Local\Microsoft\OneDrive\logs
+2026-03-16 23:40:12,780 - Scanner - INFO - Scanning Steam HTML Cache: C:\Users\devan\AppData\Local\Steam\htmlcache
+2026-03-16 23:40:15,268 - Scanner - INFO - Scanning Downloads Installer Leftovers: C:\Users\devan\Downloads
+2026-03-16 23:40:15,269 - Scanner - INFO - Scanning Temp Internet Files: C:\Users\devan\AppData\Local\Microsoft\Windows\INetCache
+2026-03-16 23:40:15,271 - Scanner - INFO - Scanning Windows Notifications: C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications
+2026-03-16 23:40:15,277 - Scanner - INFO - Scanning Windows Defender Scan Logs: C:\ProgramData\Microsoft\Windows Defender\Scans\History
+2026-03-16 23:40:15,303 - Scanner - INFO - Scanning USOShared Logs: C:\ProgramData\USOShared\Logs
+2026-03-16 23:40:15,305 - Scanner - INFO - Scanning D3DSCache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-16 23:40:15,309 - Scanner - INFO - Scanning Connected Devices Platform: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-16 23:40:15,315 - Scanner - INFO - Scanning Windows Defender Temp: C:\ProgramData\Microsoft\Windows Defender\LocalCopy
+2026-03-16 23:40:20,776 - Scanner - INFO - Skipping leftover 'Zoom' — appears still installed in C:\Users\devan\AppData\Roaming
+2026-03-16 23:40:24,437 - Scanner - INFO - Skipping leftover 'zoom' — appears still installed in C:\Users\devan\AppData\Roaming
+2026-03-16 23:40:25,842 - Scanner - INFO - Scan complete. Found 14 active targets.
+2026-03-16 23:40:25,842 - Scanner - INFO - Potential freeable space: 0.99 GB
+2026-03-16 23:40:25,843 - Scanner - INFO - Skipped 4 targets (apps running): Chrome Cache, Chrome Code Cache, Chrome GPU Cache, Chrome Service Worker Cache
+2026-03-16 23:40:25,844 - Relocator - INFO - Scanning for relocatable advanced caches...
+2026-03-16 23:40:25,850 - DevAnalyzer - INFO - Scanning for developer environments...
+2026-03-16 23:40:25,853 - DeepScanner - INFO - Scanning for large files / anomalies...
+2026-03-16 23:40:25,854 - SecurityScanner - INFO - Scanning Autostart persistence (Startup folder)
+2026-03-16 23:40:26,019 - DigitalTwin - INFO - Digital Twin captured state: CPU 0.0%, RAM 14.13GB
+2026-03-16 23:40:27,183 - DigitalTwin - INFO - Digital Twin tracked: Chrome usage is 1540.02 MB
+2026-03-16 23:40:27,302 - DigitalTwin - INFO - Digital Twin tracked: Discord usage is 506.62 MB
+2026-03-16 23:40:27,572 - DigitalTwin - INFO - Digital Twin tracked: VS Code usage is 318.89 MB
+2026-03-16 23:40:27,633 - DigitalTwin - INFO - Digital Twin tracked: NVIDIA usage is 3.50 MB
+2026-03-16 23:40:28,047 - DigitalTwin - INFO - Digital Twin tracked: Steam usage is 2005.92 MB
+2026-03-16 23:40:28,107 - StorageTracker - INFO - Storage telemetry snapshot recorded.
+2026-03-16 23:40:28,201 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-16 23:40:28,202 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-16 23:40:28,655 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.

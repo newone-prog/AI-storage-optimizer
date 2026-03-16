@@ -844,6 +844,55 @@ class AICopilot:
         self._last_interaction_id: Optional[str] = None
         logger.info("AI Copilot v3 initialized (self-improving reasoning engine)")
 
+
+    def _init_llm(self):
+        self.llm_available = False
+        try:
+            import torch
+            from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSeq2SeqLM
+            from core.gpu_utils import gpu_manager
+
+            # Ensure we run on CUDA if available
+            self.device = "cuda" if (torch.cuda.is_available() and gpu_manager.has_gpu) else "cpu"
+            
+            # Using a balanced model to handle conversational fallback on CUDA
+            model_name = "google/flan-t5-base" 
+            logger.info(f"Loading Copilot LLM ({model_name}) on {self.device.upper()} with balanced device map...")
+
+            self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+            
+            # Make the AI model run on CUDA and make it balanced
+            if self.device == "cuda":
+                try:
+                    self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name, device_map="balanced")
+                except ValueError:
+                    # Fallback if accelerate is missing
+                    self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(self.device)
+            else:
+                self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
+                
+            self.llm_available = True
+            logger.info("Copilot LLM Engine loaded and ready.")
+        except Exception as e:
+            logger.warning(f"Could not initialize LLM for Copilot: {e}")
+            self.llm_available = False
+
+    def _generate_llm_response(self, query: str) -> str:
+        if not self.llm_available:
+            return "I'm sorry, my neural engine is currently unavailable."
+            
+        import torch
+        prompt = f"Answer this question as a helpful AI assistant for a storage optimization app: {query}"
+        try:
+            inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
+            with torch.no_grad():
+                outputs = self.model.generate(**inputs, max_new_tokens=100, do_sample=True, temperature=0.7)
+            response = self.tokenizer.decode(outputs[0], skip_special_tokens=True).strip()
+            return response
+        except Exception as e:
+            logger.error(f"LLM generation failed: {e}")
+            return "I encountered an error while trying to think about that."
+
     # ── Public API ────────────────────────────────────────────────────
 
     def generate_response(
@@ -1919,6 +1968,15 @@ class AICopilot:
         # If there's a tab reference, navigate
         if entities.get("tab"):
             return self._handle_navigate(query, entities, intents)
+
+        # ── Try LLM Generation ───────────────────────────────────────────
+        if getattr(self, "llm_available", False):
+            llm_text = self._generate_llm_response(query)
+            if llm_text and len(llm_text) > 5:
+                return CopilotResponse(
+                    text=f"[AI Generated] {llm_text}",
+                    suggestions=["Scan my storage", "Help menu"]
+                )
 
         # ── Try web search as a smart fallback ────────────────────────
         # If the query looks like a real question (not just gibberish),

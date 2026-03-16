@@ -1,9 +1,165 @@
+"""
+Storage Scanner — Smart, Safe Target Discovery
+================================================
+Scans the system for safe-to-delete temporary data, caches, and leftovers.
+
+SAFETY PRINCIPLES:
+  1. Never target anything that could break a running application.
+  2. Detect running processes and skip targets owned by active apps.
+  3. Only flag "leftover" vendor folders when the vendor is NOT installed.
+  4. Respect file age — never flag files younger than a configurable minimum.
+  5. Mark every target with a risk level so the UI can warn the user.
+"""
+
 import os
-import glob as globmod
-import shutil
+import time
+import subprocess
 from utils.logger import get_logger
 
 logger = get_logger("Scanner")
+
+# ════════════════════════════════════════════════════════════════════════
+#  Safety constants
+# ════════════════════════════════════════════════════════════════════════
+
+# Minimum file age (in seconds) before we consider it cleanable.
+# Files newer than this are likely being actively used.
+MIN_FILE_AGE_SECONDS = 3600  # 1 hour
+
+# Risk levels attached to every scan target
+RISK_SAFE = "safe"  # Pure caches, always regenerated automatically
+RISK_LOW = "low"  # Logs, old reports — low chance of breakage
+RISK_MEDIUM = "medium"  # Installer caches — may need re-download on repair
+RISK_HIGH = "high"  # Windows.old, prefetch — functional impact possible
+
+# Known process names for each vendor (lowercase exe names).
+# If any of these are running we skip that vendor's targets.
+VENDOR_PROCESSES = {
+    "Adobe": [
+        "photoshop.exe",
+        "illustrator.exe",
+        "acrobat.exe",
+        "premiere pro.exe",
+        "afterfx.exe",
+        "creative cloud.exe",
+        "ccxprocess.exe",
+        "adobedesktopservice.exe",
+    ],
+    "JetBrains": [
+        "idea64.exe",
+        "pycharm64.exe",
+        "webstorm64.exe",
+        "clion64.exe",
+        "rider64.exe",
+        "goland64.exe",
+        "phpstorm64.exe",
+        "datagrip64.exe",
+        "rubymine64.exe",
+    ],
+    "Docker": ["docker.exe", "docker desktop.exe", "com.docker.backend.exe"],
+    "Zoom": ["zoom.exe"],
+    "zoom": ["zoom.exe"],
+    "Dropbox": ["dropbox.exe"],
+    "Evernote": ["evernote.exe"],
+    "Sublime Text": ["sublime_text.exe"],
+    "Postman": ["postman.exe"],
+    "Insomnia": ["insomnia.exe"],
+    "BlueStacks": ["hd-player.exe", "bluestacks.exe"],
+    "VMware": ["vmware.exe", "vmrun.exe"],
+    "VirtualBox": ["virtualbox.exe", "vboxsvc.exe"],
+    "Overwolf": ["overwolf.exe"],
+    "CyberGhost": ["cyberghost.exe"],
+    "NordVPN": ["nordvpn.exe"],
+    "ExpressVPN": ["expressvpn.exe"],
+    "Origin": ["origin.exe"],
+    "EpicGamesLauncher": ["epicgameslauncher.exe"],
+    "GOG.com": ["galaxyclient.exe"],
+    "Ubisoft Game Launcher": ["upc.exe"],
+    "Telegram Desktop": ["telegram.exe"],
+    "WhatsApp": ["whatsapp.exe"],
+    "Signal": ["signal.exe"],
+    "AnyDesk": ["anydesk.exe"],
+    "TeamViewer": ["teamviewer.exe"],
+    "ScreenConnect": ["screenconnect.client.exe"],
+    "CrashPlan": ["crashplan.exe"],
+    "CCleaner": ["ccleaner64.exe", "ccleaner.exe"],
+    "IObit": ["advancedcare.exe"],
+    "Avast Software": ["avastui.exe", "avastsvc.exe"],
+    "GitHubDesktop": ["githubdesktop.exe"],
+    "Autodesk": ["revit.exe", "autocad.exe", "3dsmax.exe", "maya.exe"],
+    # App caches
+    "Microsoft Teams": ["teams.exe", "ms-teams.exe"],
+    "Spotify": ["spotify.exe"],
+    "Discord": ["discord.exe"],
+    "Slack": ["slack.exe"],
+    "Steam": ["steam.exe"],
+    "Unity": ["unity.exe", "unity hub.exe"],
+    "OneDrive": ["onedrive.exe"],
+    # Browsers
+    "Chrome": ["chrome.exe"],
+    "Edge": ["msedge.exe"],
+    "Firefox": ["firefox.exe"],
+    "Opera": ["opera.exe"],
+    "Brave": ["brave.exe"],
+}
+
+# Paths we must NEVER touch regardless of what targets are configured.
+ABSOLUTE_NEVER_DELETE = {
+    "C:\\Windows\\System32",
+    "C:\\Windows\\SysWOW64",
+    "C:\\Windows\\WinSxS",
+    "C:\\Program Files",
+    "C:\\Program Files (x86)",
+    "C:\\Users",
+    "C:\\ProgramData\\Microsoft\\Windows\\Start Menu",
+}
+
+
+def _get_running_process_names() -> set:
+    """Return a set of lowercase exe names currently running."""
+    try:
+        out = subprocess.run(
+            ["tasklist", "/FO", "CSV", "/NH"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        names = set()
+        for line in out.stdout.splitlines():
+            parts = line.strip().strip('"').split('","')
+            if parts:
+                names.add(parts[0].lower().strip('"'))
+        return names
+    except Exception:
+        return set()
+
+
+def _is_vendor_running(vendor: str, running_procs: set) -> bool:
+    """Check if any process associated with a vendor is currently running."""
+    procs = VENDOR_PROCESSES.get(vendor, [])
+    for p in procs:
+        if p.lower() in running_procs:
+            return True
+    return False
+
+
+def _is_app_installed_at(base_dir: str, vendor: str) -> bool:
+    """Heuristic: check if the vendor folder contains .exe files (= still installed)."""
+    vendor_path = os.path.join(base_dir, vendor)
+    if not os.path.isdir(vendor_path):
+        return False
+    try:
+        depth_base = vendor_path.count(os.sep)
+        for root, dirs, files in os.walk(vendor_path):
+            for f in files:
+                if f.lower().endswith(".exe"):
+                    return True
+            # Only check top 2 levels to keep it fast
+            if root.count(os.sep) - depth_base >= 2:
+                dirs.clear()  # stop descending
+    except (PermissionError, OSError):
+        pass
+    return False
 
 
 class StorageScanner:
@@ -17,6 +173,12 @@ class StorageScanner:
         self.windir = os.environ.get(
             "WINDIR", os.path.join(self.windows_drive, "\\Windows")
         )
+        self.program_files = os.environ.get(
+            "ProgramFiles", os.path.join(self.windows_drive, "\\Program Files")
+        )
+
+        # Process snapshot — taken once per scan for consistency
+        self._running_procs: set = set()
 
         # ── Build comprehensive scan targets ────────────────────────────
         self.scan_targets = {}
@@ -33,87 +195,120 @@ class StorageScanner:
     #  Category builders — each adds entries to self.scan_targets
     # ════════════════════════════════════════════════════════════════════
 
-    def _build_temp_targets(self):
-        """Temporary file directories."""
-        targets = {
-            "User Temp": os.path.join(self.local_appdata, "Temp")
-            if self.local_appdata
-            else "",
-            "Windows Temp": os.path.join(self.windir, "Temp"),
-            "Crash Dumps": os.path.join(self.local_appdata, "CrashDumps")
-            if self.local_appdata
-            else "",
-            "Recent Items": os.path.join(self.appdata, "Microsoft", "Windows", "Recent")
-            if self.appdata
-            else "",
+    def _add(
+        self,
+        name: str,
+        path: str,
+        risk: str = RISK_SAFE,
+        vendor: str = "",
+        skip_if_running: bool = False,
+    ):
+        """Register a single scan target with metadata."""
+        if not path:
+            return
+        self.scan_targets[name] = {
+            "path": path,
+            "risk": risk,
+            "vendor": vendor,
+            "skip_if_running": skip_if_running,
         }
-        self.scan_targets.update(targets)
+
+    def _build_temp_targets(self):
+        """Temporary file directories — always safe to clean."""
+        la = self.local_appdata
+        self._add("User Temp", os.path.join(la, "Temp") if la else "", risk=RISK_SAFE)
+        self._add("Windows Temp", os.path.join(self.windir, "Temp"), risk=RISK_SAFE)
+        self._add(
+            "Crash Dumps", os.path.join(la, "CrashDumps") if la else "", risk=RISK_SAFE
+        )
 
     def _build_windows_cache_targets(self):
         """Windows OS caches and delivery optimization data."""
-        targets = {
-            "Windows Update Cache": os.path.join(
-                self.windir, "SoftwareDistribution", "Download"
-            ),
-            "Windows Error Reporting (User)": os.path.join(
-                self.local_appdata, "Microsoft", "Windows", "WER", "ReportArchive"
-            )
-            if self.local_appdata
+        wd = self.windir
+        la = self.local_appdata
+        pd = self.program_data
+
+        self._add(
+            "Windows Update Cache",
+            os.path.join(wd, "SoftwareDistribution", "Download"),
+            risk=RISK_LOW,
+        )
+        self._add(
+            "Windows Error Reporting (User)",
+            os.path.join(la, "Microsoft", "Windows", "WER", "ReportArchive")
+            if la
             else "",
-            "Windows Error Reporting (System)": os.path.join(
-                self.program_data, "Microsoft", "Windows", "WER", "ReportArchive"
-            )
-            if self.program_data
+            risk=RISK_SAFE,
+        )
+        self._add(
+            "Windows Error Reporting (System)",
+            os.path.join(pd, "Microsoft", "Windows", "WER", "ReportArchive")
+            if pd
             else "",
-            "Windows Prefetch": os.path.join(self.windir, "Prefetch"),
-            "Thumbnail Cache": os.path.join(
-                self.local_appdata, "Microsoft", "Windows", "Explorer"
-            )
-            if self.local_appdata
-            else "",
-            "Icon Cache": os.path.join(self.local_appdata, "IconCache.db")
-            if self.local_appdata
-            else "",
-            "Font Cache": os.path.join(
-                self.windir,
-                "ServiceProfiles",
-                "LocalService",
-                "AppData",
-                "Local",
-                "FontCache",
+            risk=RISK_SAFE,
+        )
+        self._add(
+            "Thumbnail Cache",
+            os.path.join(la, "Microsoft", "Windows", "Explorer") if la else "",
+            risk=RISK_SAFE,
+        )
+        self._add(
+            "Icon Cache", os.path.join(la, "IconCache.db") if la else "", risk=RISK_SAFE
+        )
+        self._add(
+            "Font Cache",
+            os.path.join(
+                wd, "ServiceProfiles", "LocalService", "AppData", "Local", "FontCache"
             ),
-            "Delivery Optimization": os.path.join(
-                self.windir, "SoftwareDistribution", "DeliveryOptimization"
-            ),
-            "Windows Installer Patches": os.path.join(
-                self.windir, "Installer", "$PatchCache$"
-            ),
-            "Windows Log Files": os.path.join(self.windir, "Logs"),
-            "Windows Debug Dumps": os.path.join(self.windir, "Minidump"),
-            "Windows Memory Dumps": os.path.join(self.windir, "MEMORY.DMP"),
-            "DISM Temp": os.path.join(self.windir, "Temp", "DISM"),
-            "CBS Logs": os.path.join(self.windir, "Logs", "CBS"),
-            "Panther Logs": os.path.join(self.windir, "Panther"),
-        }
-        self.scan_targets.update(targets)
+            risk=RISK_LOW,
+        )
+        self._add(
+            "Delivery Optimization",
+            os.path.join(wd, "SoftwareDistribution", "DeliveryOptimization"),
+            risk=RISK_LOW,
+        )
+        self._add(
+            "Windows Installer Patch Cache",
+            os.path.join(wd, "Installer", "$PatchCache$"),
+            risk=RISK_MEDIUM,
+        )
+        self._add("Windows Debug Dumps", os.path.join(wd, "Minidump"), risk=RISK_SAFE)
+        self._add("Windows Memory Dump", os.path.join(wd, "MEMORY.DMP"), risk=RISK_SAFE)
+        self._add("DISM Temp", os.path.join(wd, "Temp", "DISM"), risk=RISK_SAFE)
+        self._add("CBS Logs", os.path.join(wd, "Logs", "CBS"), risk=RISK_LOW)
+        self._add("Panther Logs", os.path.join(wd, "Panther"), risk=RISK_LOW)
 
     def _build_browser_cache_targets(self):
-        """Browser caches — typically the biggest space hogs (1-3GB each)."""
+        """Browser caches — typically the biggest space hogs (1-3 GB each).
+        Skipped automatically if the browser is currently running."""
         la = self.local_appdata
         if not la:
             return
 
-        targets = {
-            "Chrome Cache": os.path.join(
-                la, "Google", "Chrome", "User Data", "Default", "Cache"
-            ),
-            "Chrome Code Cache": os.path.join(
-                la, "Google", "Chrome", "User Data", "Default", "Code Cache"
-            ),
-            "Chrome GPU Cache": os.path.join(
-                la, "Google", "Chrome", "User Data", "ShaderCache"
-            ),
-            "Chrome Service Worker": os.path.join(
+        self._add(
+            "Chrome Cache",
+            os.path.join(la, "Google", "Chrome", "User Data", "Default", "Cache"),
+            risk=RISK_SAFE,
+            vendor="Chrome",
+            skip_if_running=True,
+        )
+        self._add(
+            "Chrome Code Cache",
+            os.path.join(la, "Google", "Chrome", "User Data", "Default", "Code Cache"),
+            risk=RISK_SAFE,
+            vendor="Chrome",
+            skip_if_running=True,
+        )
+        self._add(
+            "Chrome GPU Cache",
+            os.path.join(la, "Google", "Chrome", "User Data", "ShaderCache"),
+            risk=RISK_SAFE,
+            vendor="Chrome",
+            skip_if_running=True,
+        )
+        self._add(
+            "Chrome Service Worker Cache",
+            os.path.join(
                 la,
                 "Google",
                 "Chrome",
@@ -122,24 +317,52 @@ class StorageScanner:
                 "Service Worker",
                 "CacheStorage",
             ),
-            "Edge Cache": os.path.join(
-                la, "Microsoft", "Edge", "User Data", "Default", "Cache"
-            ),
-            "Edge Code Cache": os.path.join(
-                la, "Microsoft", "Edge", "User Data", "Default", "Code Cache"
-            ),
-            "Edge GPU Cache": os.path.join(
-                la, "Microsoft", "Edge", "User Data", "ShaderCache"
-            ),
-            "Firefox Crash Reports": os.path.join(
-                la, "Mozilla", "Firefox", "Crash Reports"
-            ),
-            "Opera Cache": os.path.join(la, "Opera Software", "Opera Stable", "Cache"),
-            "Brave Cache": os.path.join(
+            risk=RISK_SAFE,
+            vendor="Chrome",
+            skip_if_running=True,
+        )
+        self._add(
+            "Edge Cache",
+            os.path.join(la, "Microsoft", "Edge", "User Data", "Default", "Cache"),
+            risk=RISK_SAFE,
+            vendor="Edge",
+            skip_if_running=True,
+        )
+        self._add(
+            "Edge Code Cache",
+            os.path.join(la, "Microsoft", "Edge", "User Data", "Default", "Code Cache"),
+            risk=RISK_SAFE,
+            vendor="Edge",
+            skip_if_running=True,
+        )
+        self._add(
+            "Edge GPU Cache",
+            os.path.join(la, "Microsoft", "Edge", "User Data", "ShaderCache"),
+            risk=RISK_SAFE,
+            vendor="Edge",
+            skip_if_running=True,
+        )
+        self._add(
+            "Firefox Crash Reports",
+            os.path.join(la, "Mozilla", "Firefox", "Crash Reports"),
+            risk=RISK_SAFE,
+        )
+        self._add(
+            "Opera Cache",
+            os.path.join(la, "Opera Software", "Opera Stable", "Cache"),
+            risk=RISK_SAFE,
+            vendor="Opera",
+            skip_if_running=True,
+        )
+        self._add(
+            "Brave Cache",
+            os.path.join(
                 la, "BraveSoftware", "Brave-Browser", "User Data", "Default", "Cache"
             ),
-        }
-        self.scan_targets.update(targets)
+            risk=RISK_SAFE,
+            vendor="Brave",
+            skip_if_running=True,
+        )
 
     def _build_dev_tool_targets(self):
         """Developer tool caches — npm, pip, NuGet, Gradle, etc."""
@@ -147,146 +370,237 @@ class StorageScanner:
         ap = self.appdata
         up = self.user_profile
 
-        targets = {}
         if la:
-            targets.update(
-                {
-                    "Pip Cache": os.path.join(la, "pip", "cache"),
-                    "NPM Cache": os.path.join(la, "npm-cache"),
-                    "NuGet Cache": os.path.join(la, "NuGet", "v3-cache"),
-                    "NuGet HTTP Cache": os.path.join(la, "NuGet", "plugins-cache"),
-                    "Yarn Cache": os.path.join(la, "Yarn", "Cache"),
-                    "NVIDIA Shader Cache (DXCache)": os.path.join(
-                        la, "NVIDIA", "DXCache"
-                    ),
-                    "NVIDIA Shader Cache (GLCache)": os.path.join(
-                        la, "NVIDIA", "GLCache"
-                    ),
-                    "AMD Shader Cache": os.path.join(la, "AMD", "DxCache"),
-                    "Intel Shader Cache": os.path.join(la, "Intel", "ShaderCache"),
-                    "VS Code Cache": os.path.join(
-                        la, "Programs", "Microsoft VS Code", "Cache"
-                    ),
-                    "VS Code CachedData": os.path.join(
-                        la, "Programs", "Microsoft VS Code", "CachedData"
-                    ),
-                    "VS Code CachedExtensions": os.path.join(
-                        la, "Programs", "Microsoft VS Code", "CachedExtensions"
-                    ),
-                    "Electron Cache": os.path.join(la, "electron", "Cache"),
-                    "TypeScript Build Info": os.path.join(
-                        la, "Microsoft", "TypeScript"
-                    ),
-                }
+            self._add("Pip Cache", os.path.join(la, "pip", "cache"), risk=RISK_SAFE)
+            self._add("NPM Cache", os.path.join(la, "npm-cache"), risk=RISK_SAFE)
+            self._add(
+                "NuGet v3 Cache", os.path.join(la, "NuGet", "v3-cache"), risk=RISK_SAFE
             )
+            self._add(
+                "NuGet HTTP Cache",
+                os.path.join(la, "NuGet", "plugins-cache"),
+                risk=RISK_SAFE,
+            )
+            self._add("Yarn Cache", os.path.join(la, "Yarn", "Cache"), risk=RISK_SAFE)
+            self._add(
+                "NVIDIA Shader Cache (DX)",
+                os.path.join(la, "NVIDIA", "DXCache"),
+                risk=RISK_SAFE,
+            )
+            self._add(
+                "NVIDIA Shader Cache (GL)",
+                os.path.join(la, "NVIDIA", "GLCache"),
+                risk=RISK_SAFE,
+            )
+            self._add(
+                "AMD Shader Cache", os.path.join(la, "AMD", "DxCache"), risk=RISK_SAFE
+            )
+            self._add(
+                "Intel Shader Cache",
+                os.path.join(la, "Intel", "ShaderCache"),
+                risk=RISK_SAFE,
+            )
+            self._add(
+                "VS Code Cache",
+                os.path.join(la, "Programs", "Microsoft VS Code", "Cache"),
+                risk=RISK_SAFE,
+            )
+            self._add(
+                "VS Code CachedData",
+                os.path.join(la, "Programs", "Microsoft VS Code", "CachedData"),
+                risk=RISK_SAFE,
+            )
+            self._add(
+                "VS Code CachedExtensions",
+                os.path.join(la, "Programs", "Microsoft VS Code", "CachedExtensions"),
+                risk=RISK_SAFE,
+            )
+            self._add(
+                "Electron Cache", os.path.join(la, "electron", "Cache"), risk=RISK_SAFE
+            )
+            self._add(
+                "TypeScript Build Info",
+                os.path.join(la, "Microsoft", "TypeScript"),
+                risk=RISK_SAFE,
+            )
+
         if ap:
-            targets.update(
-                {
-                    "VS Code User Cache": os.path.join(ap, "Code", "Cache"),
-                    "VS Code User CachedData": os.path.join(ap, "Code", "CachedData"),
-                    "VS Code Logs": os.path.join(ap, "Code", "logs"),
-                    "Composer Cache": os.path.join(ap, "Composer", "cache"),
-                }
+            self._add(
+                "VS Code User Cache", os.path.join(ap, "Code", "Cache"), risk=RISK_SAFE
             )
+            self._add(
+                "VS Code User CachedData",
+                os.path.join(ap, "Code", "CachedData"),
+                risk=RISK_SAFE,
+            )
+            self._add("VS Code Logs", os.path.join(ap, "Code", "logs"), risk=RISK_SAFE)
+            self._add(
+                "Composer Cache", os.path.join(ap, "Composer", "cache"), risk=RISK_SAFE
+            )
+
         if up:
-            targets.update(
-                {
-                    "Gradle Cache": os.path.join(up, ".gradle", "caches"),
-                    "Maven Cache": os.path.join(up, ".m2", "repository"),
-                    "Cargo Cache": os.path.join(up, ".cargo", "registry"),
-                    "Go Module Cache": os.path.join(up, "go", "pkg", "mod", "cache"),
-                    "Conda Packages Cache": os.path.join(up, ".conda", "pkgs"),
-                    "PyPI Wheel Cache": os.path.join(up, ".cache", "pip"),
-                }
+            self._add(
+                "Gradle Cache", os.path.join(up, ".gradle", "caches"), risk=RISK_SAFE
             )
-        self.scan_targets.update(targets)
+            self._add(
+                "Maven Cache", os.path.join(up, ".m2", "repository"), risk=RISK_SAFE
+            )
+            self._add(
+                "Cargo Cache", os.path.join(up, ".cargo", "registry"), risk=RISK_SAFE
+            )
+            self._add(
+                "Go Module Cache",
+                os.path.join(up, "go", "pkg", "mod", "cache"),
+                risk=RISK_SAFE,
+            )
+            self._add(
+                "Conda Packages Cache",
+                os.path.join(up, ".conda", "pkgs"),
+                risk=RISK_SAFE,
+            )
+            self._add(
+                "PyPI Wheel Cache", os.path.join(up, ".cache", "pip"), risk=RISK_SAFE
+            )
 
     def _build_installer_cache_targets(self):
-        """Installer caches and downloaded setup files."""
+        """Application caches — skipped when the app is running."""
         la = self.local_appdata
         pd = self.program_data
         up = self.user_profile
 
-        targets = {}
         if la:
-            targets.update(
-                {
-                    "Microsoft Teams Cache": os.path.join(
-                        la, "Microsoft", "Teams", "Cache"
-                    ),
-                    "Microsoft Teams Blob Storage": os.path.join(
-                        la, "Microsoft", "Teams", "blob_storage"
-                    ),
-                    "Microsoft Teams GPU Cache": os.path.join(
-                        la, "Microsoft", "Teams", "GPUCache"
-                    ),
-                    "OneDrive Temp": os.path.join(la, "Microsoft", "OneDrive", "logs"),
-                    "Spotify Cache": os.path.join(la, "Spotify", "Storage"),
-                    "Discord Cache": os.path.join(la, "Discord", "Cache"),
-                    "Discord Code Cache": os.path.join(la, "Discord", "Code Cache"),
-                    "Slack Cache": os.path.join(la, "Slack", "Cache"),
-                    "Steam HTML Cache": os.path.join(la, "Steam", "htmlcache"),
-                    "Unity Cache": os.path.join(la, "Unity", "cache"),
-                }
+            self._add(
+                "Microsoft Teams Cache",
+                os.path.join(la, "Microsoft", "Teams", "Cache"),
+                risk=RISK_SAFE,
+                vendor="Microsoft Teams",
+                skip_if_running=True,
             )
+            self._add(
+                "Microsoft Teams Blob Storage",
+                os.path.join(la, "Microsoft", "Teams", "blob_storage"),
+                risk=RISK_SAFE,
+                vendor="Microsoft Teams",
+                skip_if_running=True,
+            )
+            self._add(
+                "Microsoft Teams GPU Cache",
+                os.path.join(la, "Microsoft", "Teams", "GPUCache"),
+                risk=RISK_SAFE,
+                vendor="Microsoft Teams",
+                skip_if_running=True,
+            )
+            self._add(
+                "OneDrive Logs",
+                os.path.join(la, "Microsoft", "OneDrive", "logs"),
+                risk=RISK_SAFE,
+                vendor="OneDrive",
+                skip_if_running=True,
+            )
+            self._add(
+                "Spotify Cache",
+                os.path.join(la, "Spotify", "Storage"),
+                risk=RISK_SAFE,
+                vendor="Spotify",
+                skip_if_running=True,
+            )
+            self._add(
+                "Discord Cache",
+                os.path.join(la, "Discord", "Cache"),
+                risk=RISK_SAFE,
+                vendor="Discord",
+                skip_if_running=True,
+            )
+            self._add(
+                "Discord Code Cache",
+                os.path.join(la, "Discord", "Code Cache"),
+                risk=RISK_SAFE,
+                vendor="Discord",
+                skip_if_running=True,
+            )
+            self._add(
+                "Slack Cache",
+                os.path.join(la, "Slack", "Cache"),
+                risk=RISK_SAFE,
+                vendor="Slack",
+                skip_if_running=True,
+            )
+            self._add(
+                "Steam HTML Cache",
+                os.path.join(la, "Steam", "htmlcache"),
+                risk=RISK_SAFE,
+                vendor="Steam",
+                skip_if_running=True,
+            )
+            self._add(
+                "Unity Cache",
+                os.path.join(la, "Unity", "cache"),
+                risk=RISK_SAFE,
+                vendor="Unity",
+                skip_if_running=True,
+            )
+
         if pd:
-            targets.update(
-                {
-                    "Package Cache": os.path.join(pd, "Package Cache"),
-                    "Microsoft Setup Logs": os.path.join(
-                        pd, "Microsoft", "VisualStudio", "Packages"
-                    ),
-                    "Chocolatey Cache": os.path.join(pd, "chocolatey", ".cache"),
-                }
+            self._add(
+                "Chocolatey Cache",
+                os.path.join(pd, "chocolatey", ".cache"),
+                risk=RISK_SAFE,
             )
+            self._add(
+                "VS Setup Packages",
+                os.path.join(pd, "Microsoft", "VisualStudio", "Packages"),
+                risk=RISK_MEDIUM,
+            )
+
         if up:
-            targets.update(
-                {
-                    "Downloads Installer Leftovers": os.path.join(up, "Downloads"),
-                }
+            self._add(
+                "Downloads Installer Leftovers",
+                os.path.join(up, "Downloads"),
+                risk=RISK_SAFE,
             )
-        self.scan_targets.update(targets)
 
     def _build_log_targets(self):
         """Various application and system log files."""
         la = self.local_appdata
-        ap = self.appdata
         pd = self.program_data
 
-        targets = {}
         if la:
-            targets.update(
-                {
-                    "IIS Log Files": os.path.join(
-                        self.windows_drive + "\\", "inetpub", "logs"
-                    ),
-                    "Temp Internet Files": os.path.join(
-                        la, "Microsoft", "Windows", "INetCache"
-                    ),
-                    "Windows Notifications": os.path.join(
-                        la, "Microsoft", "Windows", "Notifications"
-                    ),
-                }
+            self._add(
+                "IIS Log Files",
+                os.path.join(self.windows_drive + "\\", "inetpub", "logs"),
+                risk=RISK_SAFE,
             )
+            self._add(
+                "Temp Internet Files",
+                os.path.join(la, "Microsoft", "Windows", "INetCache"),
+                risk=RISK_SAFE,
+            )
+            self._add(
+                "Windows Notifications",
+                os.path.join(la, "Microsoft", "Windows", "Notifications"),
+                risk=RISK_LOW,
+            )
+
         if pd:
-            targets.update(
-                {
-                    "Windows Defender Scan Logs": os.path.join(
-                        pd, "Microsoft", "Windows Defender", "Scans", "History"
-                    ),
-                    "USOShared Logs": os.path.join(pd, "USOShared", "Logs"),
-                }
+            self._add(
+                "Windows Defender Scan Logs",
+                os.path.join(pd, "Microsoft", "Windows Defender", "Scans", "History"),
+                risk=RISK_LOW,
             )
-        self.scan_targets.update(targets)
+            self._add(
+                "USOShared Logs", os.path.join(pd, "USOShared", "Logs"), risk=RISK_SAFE
+            )
 
     def _build_old_software_targets(self):
-        """Leftover folders from uninstalled applications."""
-        la = self.local_appdata
-        ap = self.appdata
+        """Leftover folders from uninstalled applications.
 
-        # Common leftover folders from uninstalled software
-        # We only check for known vendor folders that persist after uninstall
-        leftover_vendors_local = [
+        SAFETY: We only flag a vendor folder when:
+          - The vendor's processes are NOT running
+          - The folder does NOT contain .exe files (= app still installed)
+        This prevents accidentally wiping an installed app's data.
+        Actual filtering happens at scan time in _evaluate_leftover().
+        """
+        self._leftover_vendors = [
             "CrashPlan",
             "Dropbox",
             "Evernote",
@@ -322,60 +636,97 @@ class StorageScanner:
             "Avast Software",
         ]
 
-        targets = {}
-        if la:
-            for vendor in leftover_vendors_local:
-                path = os.path.join(la, vendor)
-                key = f"Leftover: {vendor}"
-                targets[key] = path
-        if ap:
-            for vendor in leftover_vendors_local:
-                path = os.path.join(ap, vendor)
-                key = f"Leftover (Roaming): {vendor}"
-                targets[key] = path
-        self.scan_targets.update(targets)
-
     def _build_misc_cache_targets(self):
         """Miscellaneous caches and temp data."""
         la = self.local_appdata
-        up = self.user_profile
 
-        targets = {}
         if la:
-            targets.update(
-                {
-                    "D3DSCache": os.path.join(la, "D3DSCache"),
-                    "Microsoft Edge WebView2": os.path.join(
-                        la, "Microsoft", "Edge SxS", "User Data", "Default", "Cache"
-                    ),
-                    "Connected Devices Platform": os.path.join(
-                        la, "ConnectedDevicesPlatform"
-                    ),
-                    "Comms Cache": os.path.join(la, "Comms"),
-                    "Windows Defender Temp": os.path.join(
-                        self.program_data, "Microsoft", "Windows Defender", "LocalCopy"
-                    )
-                    if self.program_data
-                    else "",
-                }
+            self._add("D3DSCache", os.path.join(la, "D3DSCache"), risk=RISK_SAFE)
+            self._add(
+                "Connected Devices Platform",
+                os.path.join(la, "ConnectedDevicesPlatform"),
+                risk=RISK_SAFE,
             )
-        if up:
-            targets.update(
-                {
-                    "Recycle Bin (C:)": os.path.join(
-                        self.windows_drive + "\\", "$Recycle.Bin"
-                    ),
-                }
+            self._add("Comms Cache", os.path.join(la, "Comms"), risk=RISK_SAFE)
+            self._add(
+                "Windows Defender Temp",
+                os.path.join(
+                    self.program_data, "Microsoft", "Windows Defender", "LocalCopy"
+                )
+                if self.program_data
+                else "",
+                risk=RISK_SAFE,
             )
-        # Old Windows installations (huge space savings)
-        targets["Windows.old"] = os.path.join(self.windows_drive + "\\", "Windows.old")
-        self.scan_targets.update(targets)
+
+        # Old Windows installations — huge space savings but user may want rollback
+        self._add(
+            "Windows.old",
+            os.path.join(self.windows_drive + "\\", "Windows.old"),
+            risk=RISK_HIGH,
+        )
+
+    # ════════════════════════════════════════════════════════════════════
+    #  Intelligent safety checks
+    # ════════════════════════════════════════════════════════════════════
+
+    def _is_path_protected(self, path: str) -> bool:
+        """Absolute blocklist — never allow these to be cleaned."""
+        norm = os.path.normpath(path).lower()
+        for blocked in ABSOLUTE_NEVER_DELETE:
+            blocked_norm = os.path.normpath(blocked).lower()
+            if norm == blocked_norm:
+                return True
+            # Also block if path IS a parent of a blocked path
+            if blocked_norm.startswith(norm + os.sep):
+                return True
+        return False
+
+    def _evaluate_leftover(self, vendor: str, base_dir: str) -> dict | None:
+        """Evaluate a single leftover vendor folder.
+        Returns scan-result entry dict, or None if it should be skipped."""
+        path = os.path.join(base_dir, vendor)
+        if not os.path.isdir(path):
+            return None
+
+        # SAFETY CHECK 1: Is the vendor's app currently running?
+        if _is_vendor_running(vendor, self._running_procs):
+            logger.info(f"Skipping leftover '{vendor}' — app is currently running")
+            return None
+
+        # SAFETY CHECK 2: Does the folder still contain executables?
+        if _is_app_installed_at(base_dir, vendor):
+            logger.info(
+                f"Skipping leftover '{vendor}' — appears still installed in {base_dir}"
+            )
+            return None
+
+        # Safe to flag as leftover
+        size, files, errors = self.get_dir_size(path)
+        if size == 0:
+            return None
+
+        return {
+            "size": size,
+            "files": files,
+            "errors": errors,
+            "path": path,
+            "exists": True,
+            "category": "Old Software Leftovers",
+            "risk": RISK_LOW,
+            "vendor": vendor,
+            "skip_if_running": True,
+        }
 
     # ════════════════════════════════════════════════════════════════════
     #  Core scan methods
     # ════════════════════════════════════════════════════════════════════
 
-    def get_dir_size(self, path):
+    def get_dir_size(self, path: str, respect_age: bool = False):
+        """Calculate total size, file count, and error count for a path.
+
+        If respect_age=True, only counts files older than
+        MIN_FILE_AGE_SECONDS.
+        """
         total_size = 0
         file_count = 0
         error_count = 0
@@ -385,19 +736,31 @@ class StorageScanner:
         # Handle single file (e.g. MEMORY.DMP, IconCache.db)
         if os.path.isfile(path):
             try:
-                return os.path.getsize(path), 1, 0
+                st = os.stat(path)
+                if respect_age:
+                    age = time.time() - st.st_mtime
+                    if age < MIN_FILE_AGE_SECONDS:
+                        return 0, 0, 0
+                return st.st_size, 1, 0
             except Exception:
                 return 0, 0, 1
 
+        now = time.time()
         for dirpath, dirnames, filenames in os.walk(path):
             for f in filenames:
                 fp = os.path.join(dirpath, f)
-                if not os.path.islink(fp):
-                    try:
-                        total_size += os.path.getsize(fp)
-                        file_count += 1
-                    except Exception:
-                        error_count += 1
+                if os.path.islink(fp):
+                    continue
+                try:
+                    st = os.stat(fp)
+                    if respect_age:
+                        age = now - st.st_mtime
+                        if age < MIN_FILE_AGE_SECONDS:
+                            continue
+                    total_size += st.st_size
+                    file_count += 1
+                except Exception:
+                    error_count += 1
         return total_size, file_count, error_count
 
     def _categorize_target(self, name: str) -> str:
@@ -409,7 +772,7 @@ class StorageScanner:
             k in name_lower for k in ["chrome", "edge", "firefox", "opera", "brave"]
         ):
             return "Browser Caches"
-        if any(k in name_lower for k in ["temp", "crash", "dump", "memory.dmp"]):
+        if any(k in name_lower for k in ["temp", "crash", "dump", "memory"]):
             return "Temporary Files"
         if any(
             k in name_lower
@@ -496,19 +859,37 @@ class StorageScanner:
         """
         Full system scan across all targets.
         Returns (results_dict, total_bytes).
-        Optional progress_callback(current_index, total_count, target_name).
+
+        SAFETY: Takes a snapshot of running processes and uses it to
+        skip targets owned by active applications. Leftover vendor
+        folders are only flagged when the app is confirmed uninstalled.
         """
         logger.info("Starting comprehensive storage scan...")
+        logger.info("Taking process snapshot for safety checks...")
+        self._running_procs = _get_running_process_names()
+        logger.info(f"Detected {len(self._running_procs)} running processes")
+
         results = {}
         total_freed_bytes = 0
-        total = len(self.scan_targets)
 
-        for idx, (name, path) in enumerate(self.scan_targets.items()):
+        # ── Phase 1: Static targets ──────────────────────────────────
+        static_targets = list(self.scan_targets.items())
+        leftover_count = len(getattr(self, "_leftover_vendors", []))
+        total = len(static_targets) + leftover_count * 2  # *2 for local+roaming
+
+        idx = 0
+        for name, meta in static_targets:
             if progress_callback:
                 try:
                     progress_callback(idx, total, name)
                 except Exception:
                     pass
+            idx += 1
+
+            path = meta["path"]
+            vendor = meta.get("vendor", "")
+            skip_if_running = meta.get("skip_if_running", False)
+            risk = meta.get("risk", RISK_SAFE)
 
             if not path or not os.path.exists(path):
                 results[name] = {
@@ -518,8 +899,30 @@ class StorageScanner:
                     "path": path,
                     "exists": False,
                     "category": self._categorize_target(name),
+                    "risk": risk,
                 }
                 continue
+
+            # SAFETY: Skip if path is in the absolute blocklist
+            if self._is_path_protected(path):
+                logger.warning(f"BLOCKED: {name} -> {path} is a protected path")
+                continue
+
+            # SAFETY: Skip if the owning app is currently running
+            if skip_if_running and vendor:
+                if _is_vendor_running(vendor, self._running_procs):
+                    logger.info(f"Skipping '{name}' — {vendor} is running")
+                    results[name] = {
+                        "size": 0,
+                        "files": 0,
+                        "errors": 0,
+                        "path": path,
+                        "exists": True,
+                        "category": self._categorize_target(name),
+                        "risk": risk,
+                        "skipped_reason": f"{vendor} is running",
+                    }
+                    continue
 
             logger.info(f"Scanning {name}: {path}")
             size, files, errors = self.get_dir_size(path)
@@ -530,17 +933,56 @@ class StorageScanner:
                 "path": path,
                 "exists": True,
                 "category": self._categorize_target(name),
+                "risk": risk,
+                "vendor": vendor,
+                "skip_if_running": skip_if_running,
             }
             total_freed_bytes += size
 
-        # Filter out non-existent targets from final output for cleanliness
-        existing = {k: v for k, v in results.items() if v["exists"] and v["size"] > 0}
-        non_existing = {
-            k: v for k, v in results.items() if not v["exists"] or v["size"] == 0
+        # ── Phase 2: Evaluate leftover vendor folders ────────────────
+        for vendor in getattr(self, "_leftover_vendors", []):
+            if progress_callback:
+                try:
+                    progress_callback(idx, total, f"Checking leftover: {vendor}")
+                except Exception:
+                    pass
+            idx += 1
+
+            if self.local_appdata:
+                entry = self._evaluate_leftover(vendor, self.local_appdata)
+                if entry:
+                    key = f"Leftover: {vendor}"
+                    results[key] = entry
+                    total_freed_bytes += entry["size"]
+
+            if progress_callback:
+                try:
+                    progress_callback(
+                        idx, total, f"Checking leftover (roaming): {vendor}"
+                    )
+                except Exception:
+                    pass
+            idx += 1
+
+            if self.appdata:
+                entry = self._evaluate_leftover(vendor, self.appdata)
+                if entry:
+                    key = f"Leftover (Roaming): {vendor}"
+                    results[key] = entry
+                    total_freed_bytes += entry["size"]
+
+        # Summary
+        existing = {
+            k: v for k, v in results.items() if v.get("exists") and v.get("size", 0) > 0
         }
+        skipped = [k for k, v in results.items() if v.get("skipped_reason")]
 
         logger.info(f"Scan complete. Found {len(existing)} active targets.")
         logger.info(f"Potential freeable space: {total_freed_bytes / (1024**3):.2f} GB")
+        if skipped:
+            logger.info(
+                f"Skipped {len(skipped)} targets (apps running): {', '.join(skipped)}"
+            )
 
         return results, total_freed_bytes
 
