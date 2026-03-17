@@ -1,5 +1,68 @@
+# Byte-compiled / optimized / DLL files
 __pycache__/
-*.pyc
-logs/
-nul
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+*.whl
+
+# Installer output
+installer_build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
 .DS_Store
+Thumbs.db
+nul
+desktop.ini
+
+# Runtime artifacts
+crash_report.txt
+test_scan_out.txt
+storage_optimizer.log
+*.log
+
+# Data / Cache files
+*.sqlite
+*.db
+copilot_brain.json
+copilot_memory.db
+telemetry.db
+
+# ML model files
+*.pt
+*.pth
+*.bin
+*.onnx
+
+# PyInstaller
+*.manifest
+
+# Jupyter
+.ipynb_checkpoints/
+test.ipynb
+
+# Linter caches
+.ruff_cache/
+.mypy_cache/
+
+# Logs
+logs/
+
+# Restore points (local data)
+StorageOptimizer_RestorePoints/

@@ -1,16 +1,16 @@
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
 AppId={{C6B5F4A8-1234-4321-ABCD-1234567890AB}
-AppName=Storage Optimizer
+AppName=AI Storage Optimizer
 AppVersion=1.0.0
-AppPublisher=Storage Optimizer Team
-DefaultDirName={autopf}\Storage Optimizer
-DefaultGroupName=Storage Optimizer
+AppPublisher=AI Storage Optimizer Team
+DefaultDirName={autopf}\AI Storage Optimizer
+DefaultGroupName=AI Storage Optimizer
 AllowNoIcons=yes
-; Uncomment the following line if you have an .ico file for the setup wizard
-; SetupIconFile=icon.ico
+SetupIconFile=icon.ico
+UninstallDisplayIcon={app}\AIStorageOptimizer.exe
 OutputDir=installer_build
-OutputBaseFilename=StorageOptimizer_Setup
+OutputBaseFilename=AIStorageOptimizer_Setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -25,14 +25,18 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 ; The main executable
-Source: "dist\StorageOptimizer\StorageOptimizer.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "dist\AIStorageOptimizer\AIStorageOptimizer.exe"; DestDir: "{app}"; Flags: ignoreversion
 ; All other dependencies and folders built by PyInstaller
-Source: "dist\StorageOptimizer\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "dist\AIStorageOptimizer\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\Storage Optimizer"; Filename: "{app}\StorageOptimizer.exe"
-Name: "{group}\{cm:UninstallProgram,Storage Optimizer}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\Storage Optimizer"; Filename: "{app}\StorageOptimizer.exe"; Tasks: desktopicon
+Name: "{group}\AI Storage Optimizer"; Filename: "{app}\AIStorageOptimizer.exe"; IconFilename: "{app}\AIStorageOptimizer.exe"
+Name: "{group}\{cm:UninstallProgram,AI Storage Optimizer}"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\AI Storage Optimizer"; Filename: "{app}\AIStorageOptimizer.exe"; IconFilename: "{app}\AIStorageOptimizer.exe"; Tasks: desktopicon
+
+[Registry]
+; Set the application to always run as administrator via Windows compatibility flags
+Root: HKLM; Subkey: "SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"; ValueType: string; ValueName: "{app}\AIStorageOptimizer.exe"; ValueData: "RUNASADMIN"; Flags: uninsdeletevalue
 
 [Run]
-Filename: "{app}\StorageOptimizer.exe"; Description: "{cm:LaunchProgram,Storage Optimizer}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\AIStorageOptimizer.exe"; Description: "{cm:LaunchProgram,AI Storage Optimizer}"; Flags: nowait postinstall skipifsilent shellexec runascurrentuser

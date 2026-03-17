@@ -2,6 +2,7 @@
 Centralized application settings with JSON persistence.
 All subsystems read from this module at operation time.
 """
+
 import os
 import json
 from utils.logger import get_logger
@@ -10,7 +11,8 @@ logger = get_logger("AppSettings")
 
 SETTINGS_FILE = os.path.join(
     os.environ.get("APPDATA", os.path.expanduser("~")),
-    "StorageOptimizer", "settings.json"
+    "StorageOptimizer",
+    "settings.json",
 )
 
 # Defaults
@@ -24,6 +26,7 @@ DEFAULT_SETTINGS = {
     "lazy_loading": True,
     "auto_restore_point": True,
     "quarantine_mode": True,
+    "gemini_api_key": "AIzaSyDFwfcc43dyzLK7PuOMQ8FxJ_TT8BbwDTs",
 }
 
 _current_settings = dict(DEFAULT_SETTINGS)
@@ -34,7 +37,7 @@ def load_settings() -> dict:
     global _current_settings
     try:
         if os.path.exists(SETTINGS_FILE):
-            with open(SETTINGS_FILE, 'r', encoding='utf-8') as f:
+            with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
                 stored = json.load(f)
             # Merge with defaults so new keys are always present
             merged = dict(DEFAULT_SETTINGS)
@@ -56,7 +59,7 @@ def save_settings(settings: dict):
     _current_settings.update(settings)
     try:
         os.makedirs(os.path.dirname(SETTINGS_FILE), exist_ok=True)
-        with open(SETTINGS_FILE, 'w', encoding='utf-8') as f:
+        with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
             json.dump(_current_settings, f, indent=2)
         logger.info(f"Settings saved to {SETTINGS_FILE}")
     except Exception as e:

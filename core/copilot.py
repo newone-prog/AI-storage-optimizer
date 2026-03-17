@@ -843,54 +843,48 @@ class AICopilot:
         self._last_entities: Dict = {}
         self._last_interaction_id: Optional[str] = None
         logger.info("AI Copilot v3 initialized (self-improving reasoning engine)")
-
+        self._init_llm()
 
     def _init_llm(self):
+        """Initialize LLM backend — now uses Gemini 2.0 Flash via REST API."""
         self.llm_available = False
         try:
-            import torch
-            from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSeq2SeqLM
-            from core.gpu_utils import gpu_manager
+            from core.gemini_client import generate as _test_import  # noqa: F401
 
-            # Ensure we run on CUDA if available
-            self.device = "cuda" if (torch.cuda.is_available() and gpu_manager.has_gpu) else "cpu"
-            
-            # Using a balanced model to handle conversational fallback on CUDA
-            model_name = "google/flan-t5-base" 
-            logger.info(f"Loading Copilot LLM ({model_name}) on {self.device.upper()} with balanced device map...")
-
-            self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-            
-            # Make the AI model run on CUDA and make it balanced
-            if self.device == "cuda":
-                try:
-                    self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name, device_map="balanced")
-                except ValueError:
-                    # Fallback if accelerate is missing
-                    self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(self.device)
-            else:
-                self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
-                
             self.llm_available = True
-            logger.info("Copilot LLM Engine loaded and ready.")
+            logger.info("Copilot LLM Engine ready (Gemini 2.0 Flash via REST API)")
         except Exception as e:
-            logger.warning(f"Could not initialize LLM for Copilot: {e}")
+            logger.warning(f"Could not initialize Gemini client for Copilot: {e}")
             self.llm_available = False
 
     def _generate_llm_response(self, query: str) -> str:
+        """Generate a response using Gemini 2.0 Flash."""
         if not self.llm_available:
             return "I'm sorry, my neural engine is currently unavailable."
-            
-        import torch
-        prompt = f"Answer this question as a helpful AI assistant for a storage optimization app: {query}"
+
         try:
-            inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
-            with torch.no_grad():
-                outputs = self.model.generate(**inputs, max_new_tokens=100, do_sample=True, temperature=0.7)
-            response = self.tokenizer.decode(outputs[0], skip_special_tokens=True).strip()
-            return response
+            from core.gemini_client import generate as gemini_generate
+
+            system = (
+                "You are an AI assistant embedded in a Windows storage optimization desktop app. "
+                "You help users understand their disk usage, clean junk files, and optimize storage. "
+                "Be concise, helpful, and specific. Keep answers under 3 sentences."
+            )
+
+            response = gemini_generate(
+                query,
+                max_tokens=150,
+                temperature=0.7,
+                timeout=12,
+                system_instruction=system,
+            )
+
+            if response and len(response) > 5:
+                return response
+
+            return "I wasn't able to generate a response right now. Try asking in a different way."
         except Exception as e:
-            logger.error(f"LLM generation failed: {e}")
+            logger.error(f"Gemini generation failed: {e}")
             return "I encountered an error while trying to think about that."
 
     # ── Public API ────────────────────────────────────────────────────
@@ -1975,7 +1969,7 @@ class AICopilot:
             if llm_text and len(llm_text) > 5:
                 return CopilotResponse(
                     text=f"[AI Generated] {llm_text}",
-                    suggestions=["Scan my storage", "Help menu"]
+                    suggestions=["Scan my storage", "Help menu"],
                 )
 
         # ── Try web search as a smart fallback ────────────────────────

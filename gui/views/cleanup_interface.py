@@ -86,6 +86,26 @@ CATEGORY_META = {
         "color": "#E67E22",
         "desc": "Residual data from uninstalled programs",
     },
+    "Gaming Caches": {
+        "icon": AppIcon.GAME,
+        "color": "#8E44AD",
+        "desc": "Steam, Epic, GOG, Riot, Battle.net caches & logs",
+    },
+    "Communication App Caches": {
+        "icon": AppIcon.CHAT,
+        "color": "#2980B9",
+        "desc": "Skype, Telegram, WhatsApp, Zoom, Viber caches",
+    },
+    "Media & Productivity Caches": {
+        "icon": AppIcon.VIDEO,
+        "color": "#D35400",
+        "desc": "VLC, OBS, Figma, Notion caches & temp data",
+    },
+    "Runtime Caches": {
+        "icon": AppIcon.TERMINAL,
+        "color": "#16A085",
+        "desc": ".NET, Java, Python, Jupyter bytecode & runtime caches",
+    },
     "Miscellaneous": {
         "icon": AppIcon.BRUSH,
         "color": "#1ABC9C",

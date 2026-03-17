@@ -1,7 +1,8 @@
 import os
 import shutil
+import time
 from datetime import datetime
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, Signal, QTimer, QElapsedTimer
 from PySide6.QtWidgets import (
     QWidget,
     QVBoxLayout,
@@ -26,7 +27,8 @@ from gui.apple_widgets import (
     AppleProgressBar,
 )
 from gui.apple_icons import AppIcon, icon_label
-from gui.apple_theme import AppleColors, AppleSpacing
+from gui.apple_theme import AppleColors, AppleSpacing, theme_manager
+from gui.common.terminal_widget import TerminalWidget
 
 
 class DashboardInterface(AppleScrollArea):
@@ -300,7 +302,83 @@ class DashboardInterface(AppleScrollArea):
         self.actionLayout.addStretch(1)
         self.vBoxLayout.addLayout(self.actionLayout)
 
-        self.vBoxLayout.addStretch(1)
+        # ── Status Bar Card ────────────────────────────────────────────
+        self.statusCard = GlassCard(self.view)
+        statusCardLayout = QVBoxLayout(self.statusCard)
+        statusCardLayout.setContentsMargins(
+            AppleSpacing.INNER_PADDING_LARGE,
+            AppleSpacing.INNER_PADDING,
+            AppleSpacing.INNER_PADDING_LARGE,
+            AppleSpacing.INNER_PADDING,
+        )
+        statusCardLayout.setSpacing(AppleSpacing.TIGHT_GAP)
+
+        # Status header row
+        statusHeaderRow = QHBoxLayout()
+        statusHeaderRow.setSpacing(10)
+        statusIcon = icon_label(AppIcon.SPEED, size=20, parent=self.statusCard)
+        statusTitle = Headline("Activity Status", self.statusCard)
+        statusHeaderRow.addWidget(statusIcon)
+        statusHeaderRow.addWidget(statusTitle)
+        statusHeaderRow.addStretch(1)
+        statusCardLayout.addLayout(statusHeaderRow)
+
+        # Status info row: current action + elapsed time
+        statusInfoRow = QHBoxLayout()
+        statusInfoRow.setSpacing(16)
+
+        self.statusActionLabel = Body("Idle", self.statusCard)
+        self.statusActionLabel.setStyleSheet(
+            f"color: {AppleColors.DARK_TEXT_SECONDARY}; font-size: 14px;"
+        )
+        statusInfoRow.addWidget(self.statusActionLabel, stretch=1)
+
+        # Elapsed time
+        self.statusTimeLabel = Caption1("Elapsed: 00:00", self.statusCard)
+        self.statusTimeLabel.setStyleSheet(
+            f"color: {AppleColors.TEAL_DARK}; font-weight: bold; font-size: 13px;"
+        )
+        statusInfoRow.addWidget(self.statusTimeLabel)
+
+        # Percentage
+        self.statusPercentLabel = Headline("0%", self.statusCard)
+        self.statusPercentLabel.setStyleSheet(
+            f"color: {AppleColors.BLUE_DARK}; font-size: 18px;"
+        )
+        statusInfoRow.addWidget(self.statusPercentLabel)
+
+        statusCardLayout.addLayout(statusInfoRow)
+
+        # Progress bar
+        self.statusProgressBar = AppleProgressBar(self.statusCard)
+        self.statusProgressBar.setValue(0)
+        self.statusProgressBar.setFixedHeight(6)
+        self.statusProgressBar.set_accent(AppleColors.BLUE_DARK)
+        statusCardLayout.addLayout(QHBoxLayout())  # small spacer
+        statusCardLayout.addWidget(self.statusProgressBar)
+
+        # Status detail (sub-step info)
+        self.statusDetailLabel = Caption1("", self.statusCard)
+        self.statusDetailLabel.setStyleSheet(
+            f"color: {AppleColors.DARK_TEXT_TERTIARY}; font-size: 11px;"
+        )
+        self.statusDetailLabel.setWordWrap(True)
+        statusCardLayout.addWidget(self.statusDetailLabel)
+
+        self.vBoxLayout.addWidget(self.statusCard)
+
+        # Timer for elapsed time tracking
+        self._elapsed_timer = QTimer(self)
+        self._elapsed_timer.setInterval(1000)
+        self._elapsed_timer.timeout.connect(self._update_elapsed_time)
+        self._elapsed_seconds = 0
+        self._task_running = False
+
+        # ── Embedded Terminal Log ──────────────────────────────────────
+        self.terminalWidget = TerminalWidget(self.view)
+        self.terminalWidget.setMinimumHeight(180)
+        self.terminalWidget.setMaximumHeight(300)
+        self.vBoxLayout.addWidget(self.terminalWidget, stretch=1)
 
         self.setObjectName("dashboardInterface")
         self.view.setObjectName("dashboardView")
@@ -361,4 +439,93 @@ class DashboardInterface(AppleScrollArea):
         if predicted_gb > 0:
             self.predictionLabel.setText(
                 f"LSTM Prediction: C: drive usage may reach {predicted_gb:.1f} GB in {days} days based on growth trends."
+            )
+
+    # ── Status Bar API ─────────────────────────────────────────────────
+
+    def status_start(self, action_name: str):
+        """Begin tracking a new task in the status bar."""
+        self._task_running = True
+        self._elapsed_seconds = 0
+        self.statusActionLabel.setText(action_name)
+        self.statusActionLabel.setStyleSheet(
+            f"color: {AppleColors.BLUE_DARK}; font-size: 14px; font-weight: 600;"
+        )
+        self.statusPercentLabel.setText("0%")
+        self.statusProgressBar.setValue(0)
+        self.statusProgressBar.set_accent(AppleColors.BLUE_DARK)
+        self.statusDetailLabel.setText("")
+        self.statusTimeLabel.setText("Elapsed: 00:00")
+        self._elapsed_timer.start()
+
+    def status_update(self, current: int, total: int, detail: str = ""):
+        """Update the progress bar, percentage, and detail text."""
+        if total > 0:
+            pct = int((current / total) * 100)
+        else:
+            pct = 0
+        self.statusProgressBar.setValue(pct)
+        self.statusPercentLabel.setText(f"{pct}%")
+        if detail:
+            self.statusDetailLabel.setText(f"[{current}/{total}] {detail}")
+        else:
+            self.statusDetailLabel.setText(f"Step {current} of {total}")
+
+    def status_finish(self, message: str = "Done", success: bool = True):
+        """Mark the current task as complete in the status bar."""
+        self._task_running = False
+        self._elapsed_timer.stop()
+
+        if success:
+            self.statusActionLabel.setText(message)
+            self.statusActionLabel.setStyleSheet(
+                f"color: {AppleColors.GREEN_DARK}; font-size: 14px; font-weight: 600;"
+            )
+            self.statusProgressBar.setValue(100)
+            self.statusProgressBar.set_accent(AppleColors.GREEN_DARK)
+            self.statusPercentLabel.setText("100%")
+            self.statusPercentLabel.setStyleSheet(
+                f"color: {AppleColors.GREEN_DARK}; font-size: 18px;"
+            )
+        else:
+            self.statusActionLabel.setText(message)
+            self.statusActionLabel.setStyleSheet(
+                f"color: {AppleColors.RED_DARK}; font-size: 14px; font-weight: 600;"
+            )
+            self.statusProgressBar.set_accent(AppleColors.RED_DARK)
+
+        # Reset percentage color after a few seconds
+        QTimer.singleShot(5000, self._reset_status_style)
+
+    def status_reset(self):
+        """Reset the status bar to idle state."""
+        self._task_running = False
+        self._elapsed_timer.stop()
+        self._elapsed_seconds = 0
+        self.statusActionLabel.setText("Idle")
+        self.statusActionLabel.setStyleSheet(
+            f"color: {AppleColors.DARK_TEXT_SECONDARY}; font-size: 14px;"
+        )
+        self.statusPercentLabel.setText("0%")
+        self.statusPercentLabel.setStyleSheet(
+            f"color: {AppleColors.BLUE_DARK}; font-size: 18px;"
+        )
+        self.statusProgressBar.setValue(0)
+        self.statusProgressBar.set_accent(AppleColors.BLUE_DARK)
+        self.statusTimeLabel.setText("Elapsed: 00:00")
+        self.statusDetailLabel.setText("")
+
+    def _update_elapsed_time(self):
+        """Called every second to update the elapsed time display."""
+        if self._task_running:
+            self._elapsed_seconds += 1
+            mins = self._elapsed_seconds // 60
+            secs = self._elapsed_seconds % 60
+            self.statusTimeLabel.setText(f"Elapsed: {mins:02d}:{secs:02d}")
+
+    def _reset_status_style(self):
+        """Reset percentage label back to blue accent after task completion."""
+        if not self._task_running:
+            self.statusPercentLabel.setStyleSheet(
+                f"color: {AppleColors.BLUE_DARK}; font-size: 18px;"
             )

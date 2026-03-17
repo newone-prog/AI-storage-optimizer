@@ -973,7 +973,7 @@ class AppleNavPanel(QWidget):
         self._layout.setSpacing(4)
 
         # App title area
-        self._title_label = Headline("Storage Optimizer")
+        self._title_label = Headline("AI Storage Optimizer")
         self._title_label.setContentsMargins(8, 4, 8, 16)
         self._title_label.setStyleSheet(
             f"color: {AppleColors.DARK_TEXT_PRIMARY}; font-size: 15px; font-weight: 600;"

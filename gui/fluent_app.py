@@ -120,6 +120,7 @@ class CleanWorker(QThread):
     done = Signal()
     log = Signal(str)
     error = Signal(str)
+    progress = Signal(int, int, str)  # current, total, target_name
 
     def __init__(self, targets, parent=None):
         super().__init__(parent)
@@ -127,27 +128,50 @@ class CleanWorker(QThread):
 
     def run(self):
         try:
-            self.log.emit("Initializing Clean Engine...")
+            total = len(self.targets)
+            self.log.emit(f"Initializing Clean Engine... ({total} targets selected)")
+            self.log.emit(
+                "Safety: will never touch saved games, documents, "
+                "Windows system files, or running apps."
+            )
             cleaner = StorageCleaner()
             cleaner.use_quarantine = app_settings.get("quarantine_mode", True)
 
-            if app_settings.get("auto_restore_point", True):
-                if not cleaner.create_restore_point("Pre-Optimization State"):
-                    self.log.emit("Warning: Could not create restore point.")
-            else:
-                self.log.emit("Restore point skipped (disabled in settings).")
+            # Progress callback -- emits per-target updates to the UI
+            def _on_progress(idx, count, name):
+                self.progress.emit(idx + 1, count, name)
+                self.log.emit(f"[{idx + 1}/{count}] Cleaning: {name}")
 
-            self.log.emit("Executing cleanup procedures...")
-            result = cleaner.clean(self.targets, dry_run=False)
+            # Restore points and RAM cleaning are handled inside clean()
+            self.log.emit("Creating restore point & starting cleanup...")
+            result = cleaner.clean(
+                self.targets, dry_run=False, progress_callback=_on_progress
+            )
 
             freed = result["freed_space"]
             files = result["cleaned_files"]
             failed = result["failed_files"]
             skipped = result.get("skipped_targets", [])
+            rp_path = result.get("restore_point", "")
+            ram_info = result.get("ram_cleaning", {})
+
             gb_freed = freed / (1024**3)
-            msg = f"Clean logic finished. Freed ~{gb_freed:.2f} GB! ({files} items recycled, {failed} access denied)."
+            msg = (
+                f"Cleanup complete! Freed ~{gb_freed:.2f} GB "
+                f"({files} items recycled, {failed} access denied)."
+            )
             if skipped:
                 msg += f" {len(skipped)} targets skipped (safety checks)."
+            if rp_path and rp_path != "failed":
+                self.log.emit(f"Restore point saved: {rp_path}")
+            elif rp_path == "failed":
+                self.log.emit("Warning: Could not create restore point.")
+            ram_freed = ram_info.get("freed_mb", 0)
+            if ram_freed > 0:
+                msg += f" RAM: ~{ram_freed:.0f} MB freed."
+            elif "error" in ram_info:
+                self.log.emit(f"RAM cleaning note: {ram_info['error']}")
+
             self.result_data = (True, msg)
             self.done.emit()
         except Exception as e:
@@ -363,10 +387,14 @@ class MainWindow(AppleWindow):
         self.settingsInterface = SettingsInterface(self)
         self.settingsInterface.setObjectName("settingsInterface")
 
-        # Terminal overlay
-        self.terminal = TerminalWidget(self)
-        self.terminal.hide()
-        self.terminal.setGeometry(0, 0, 600, 250)
+        # The terminal is now embedded in the Dashboard -- use it as the
+        # canonical log target for all workers.  No more floating overlay.
+        self.terminal = self.dashboardInterface.terminalWidget
+
+        # Install stdout/stderr redirection so ALL print() and logger
+        # output goes into the in-app terminal instead of an external
+        # console window.
+        self.terminal.install_redirectors()
 
         # Initialize worker references to None
         self.scan_worker = None
@@ -393,6 +421,11 @@ class MainWindow(AppleWindow):
         self.connectSignals()
         self._apply_settings()
 
+        # ── Silent OTA update check on startup ────────────────────────
+        from PySide6.QtCore import QTimer
+
+        QTimer.singleShot(3000, self.settingsInterface.check_for_update_silent)
+
     def _apply_settings(self):
         try:
             s = app_settings.get_all()
@@ -405,7 +438,7 @@ class MainWindow(AppleWindow):
 
     def initWindow(self):
         self.resize(1080, 760)
-        self.setWindowTitle("Storage Optimizer")
+        self.setWindowTitle("AI Storage Optimizer")
         self.setMinimumSize(900, 600)
 
     def initNavigation(self):
@@ -424,12 +457,13 @@ class MainWindow(AppleWindow):
 
         self.navigationInterface.add_separator()
 
-        # Terminal is a special non-page nav item
+        # Terminal Log nav item now switches to Dashboard and scrolls to
+        # the embedded terminal section (no more floating overlay)
         terminal_item = self.navigationInterface.add_item(
             "terminal", "Terminal Log", position="bottom"
         )
         terminal_item.clicked.disconnect()  # Disconnect default handler
-        terminal_item.clicked.connect(self.toggle_terminal)
+        terminal_item.clicked.connect(self._jump_to_terminal)
 
         self.addSubInterface(
             self.settingsInterface, None, "Settings", position="bottom"
@@ -440,23 +474,18 @@ class MainWindow(AppleWindow):
 
     def resizeEvent(self, e):
         super().resizeEvent(e)
-        if hasattr(self, "terminal") and self.terminal:
-            sidebar_w = self.navigationInterface.width()
-            w = self.width() - sidebar_w
-            h = 250
-            y = self.height() - h
-            self.terminal.setGeometry(sidebar_w, y, w, h)
 
-    def toggle_terminal(self):
-        if self.terminal.isVisible():
-            self.terminal.hide()
-        else:
-            self.terminal.show()
-            self.terminal.raise_()
-        try:
-            self.timelineInterface.update_charts()
-        except Exception:
-            pass
+    def _jump_to_terminal(self):
+        """Switch to Dashboard and scroll to the embedded terminal."""
+        self.switchTo(self.dashboardInterface)
+        # Scroll to the bottom of the dashboard where the terminal lives
+        from PySide6.QtCore import QTimer
+
+        def _scroll():
+            sb = self.dashboardInterface.verticalScrollBar()
+            sb.setValue(sb.maximum())
+
+        QTimer.singleShot(200, _scroll)
 
     def connectSignals(self):
         self.dashboardInterface.scanRequested.connect(self.start_scan)
@@ -497,6 +526,7 @@ class MainWindow(AppleWindow):
     def _on_worker_error(self, name, msg):
         """Global error handler for background threads."""
         self.terminal.append_log(f"[ERROR] {name}: {msg}")
+        self.dashboardInterface.status_finish(f"{name} failed", success=False)
         self.dashboardInterface.scanBtn.setEnabled(True)
 
     # ── SCAN ──────────────────────────────────────────────────────────
@@ -507,7 +537,7 @@ class MainWindow(AppleWindow):
 
         self.dashboardInterface.scanBtn.setEnabled(False)
         self.terminal.append_log("Starting storage scan...")
-        self.terminal.show()
+        self.dashboardInterface.status_start("Scanning Storage...")
 
         self.scan_worker = ScanWorker()
         self._track(self.scan_worker)
@@ -533,6 +563,12 @@ class MainWindow(AppleWindow):
             ) = self.scan_worker.result_data
             self.last_scan_results = results
             gb = total_bytes / (1024**3)
+
+            # Status bar: scan phase done (step 1 of 2 — advisor follows)
+            self.dashboardInterface.status_update(
+                1, 2, f"Found {gb:.2f} GB reclaimable"
+            )
+
             self.terminal.append_log(f"Scan complete. Freeable space: {gb:.2f} GB")
             self.dashboardInterface.update_scan_results(
                 gb, calmness_score, copilot_insight
@@ -557,6 +593,7 @@ class MainWindow(AppleWindow):
             self.terminal.append_log(
                 "Analyzing results with AI Advisor (Universal Profile)..."
             )
+            self.dashboardInterface.status_update(2, 2, "Running AI Advisor...")
             self.advisor_worker = AdvisorWorker(
                 results,
                 adv_results,
@@ -588,8 +625,8 @@ class MainWindow(AppleWindow):
             self.terminal.append_log("Semantic engine is already running.")
             return
 
-        self.terminal.show()
         self.terminal.append_log("Starting Neural Semantic Hash Generation...")
+        self.dashboardInterface.status_start("Semantic AI Scan...")
         self.dashboardInterface.semanticBtn.setEnabled(False)
         self.dashboardInterface.scanBtn.setEnabled(False)
 
@@ -619,10 +656,17 @@ class MainWindow(AppleWindow):
                     self.terminal.append_ai_log(f"Cluster {i + 1}:")
                     for doc in cluster:
                         self.terminal.append_log(f"  - {os.path.basename(doc)}")
+                self.dashboardInterface.status_finish(
+                    f"Found {len(duplicates)} duplicate clusters", success=True
+                )
             else:
                 self.terminal.append_ai_log("No major conceptual duplicates found.")
+                self.dashboardInterface.status_finish(
+                    "No duplicates found", success=True
+                )
         except Exception:
             self.terminal.append_log(f"Semantic UI Error: {traceback.format_exc()}")
+            self.dashboardInterface.status_finish("Semantic scan error", success=False)
         finally:
             self.dashboardInterface.semanticBtn.setEnabled(True)
             self.dashboardInterface.scanBtn.setEnabled(True)
@@ -643,8 +687,13 @@ class MainWindow(AppleWindow):
             # Feed advisor results into the persistent Co-Pilot state
             self.copilot.state.advisor_recommendations = recs
             self.copilot.state.optimization_plans = plans
+
+            self.dashboardInterface.status_finish(
+                "Scan & Analysis Complete", success=True
+            )
         except Exception:
             self.terminal.append_log(f"Advisor UI Error: {traceback.format_exc()}")
+            self.dashboardInterface.status_finish("Analysis error", success=False)
         finally:
             self._untrack(self.advisor_worker)
 
@@ -654,12 +703,15 @@ class MainWindow(AppleWindow):
             self.terminal.append_log("Cleanup is already running.")
             return
 
-        self.terminal.show()
         self.terminal.append_log("Starting Safe Cleanup...")
+        self.dashboardInterface.status_start("Cleaning Storage...")
 
         self.clean_worker = CleanWorker(targets, parent=self)
         self._track(self.clean_worker)
         self.clean_worker.log.connect(self.terminal.append_log, Qt.QueuedConnection)
+        self.clean_worker.progress.connect(
+            self.dashboardInterface.status_update, Qt.QueuedConnection
+        )
         self.clean_worker.done.connect(self.on_clean_finished, Qt.QueuedConnection)
         self.clean_worker.error.connect(
             lambda e: self._on_worker_error("CleanWorker", e), Qt.QueuedConnection
@@ -673,8 +725,10 @@ class MainWindow(AppleWindow):
             success, msg = self.clean_worker.result_data
             if success:
                 self.terminal.append_log(f"[SUCCESS] {msg}")
+                self.dashboardInterface.status_finish(msg, success=True)
             else:
                 self.terminal.append_log(f"[ERROR] {msg}")
+                self.dashboardInterface.status_finish(msg, success=False)
 
             # Feed clean result into the persistent Co-Pilot state
             self.copilot.state.last_clean_result = {
@@ -683,6 +737,10 @@ class MainWindow(AppleWindow):
                 "timestamp": time.time(),
             }
 
+            # Clearly tell user cleaning is finished before rescanning
+            self.terminal.append_log(
+                "Cleanup finished. Starting fresh scan to update results..."
+            )
             self.start_scan()
         except Exception:
             self.terminal.append_log(f"Clean UI Error: {traceback.format_exc()}")
@@ -847,10 +905,10 @@ class MainWindow(AppleWindow):
             self.terminal.append_log("A relocation task is already in progress.")
             return
 
-        self.terminal.show()
         self.terminal.append_log(
             f"Starting Relocation: {module_name} -> {target_drive}"
         )
+        self.dashboardInterface.status_start(f"Relocating {module_name}...")
 
         relocator = StorageRelocator()
         source_path = ""
@@ -883,8 +941,8 @@ class MainWindow(AppleWindow):
             self.terminal.append_log("A rollback task is already in progress.")
             return
 
-        self.terminal.show()
         self.terminal.append_log(f"Starting Rollback of Symlinks: {module_name}")
+        self.dashboardInterface.status_start(f"Rolling Back {module_name}...")
 
         self.rollback_worker = RollbackWorker(module_name, parent=self)
         self._track(self.rollback_worker)
@@ -904,8 +962,10 @@ class MainWindow(AppleWindow):
             success, msg = worker_instance.result_data
             if success:
                 self.terminal.append_log(f"[OK] Task completed: {msg}")
+                self.dashboardInterface.status_finish(msg, success=True)
             else:
                 self.terminal.append_log(f"[FAIL] Task aborted: {msg}")
+                self.dashboardInterface.status_finish(msg, success=False)
             self.start_scan()
         except Exception:
             self.terminal.append_log(f"Relocation UI Error: {traceback.format_exc()}")
@@ -918,8 +978,8 @@ class MainWindow(AppleWindow):
             self.terminal.append_log("System Health Check is already running.")
             return
 
-        self.terminal.show()
         self.terminal.append_log("Starting Health Check (SFC & DISM)...")
+        self.dashboardInterface.status_start("Running Health Check (SFC & DISM)...")
 
         self.health_worker = HealthWorker()
         self._track(self.health_worker)
@@ -934,15 +994,17 @@ class MainWindow(AppleWindow):
         try:
             self.terminal.append_log("Health Check completed.")
             self.healthInterface.reset_ui()
+            self.dashboardInterface.status_finish("Health Check Complete", success=True)
         except Exception:
             self.terminal.append_log(f"Health UI Error: {traceback.format_exc()}")
+            self.dashboardInterface.status_finish("Health check error", success=False)
         finally:
             self._untrack(self.health_worker)
 
     # ── PLAN EXECUTION ────────────────────────────────────────────────
     def start_plan_execution(self, plan: OptimizationPlan):
-        self.terminal.show()
         self.terminal.append_log(f"--- Executing Plan: {plan.title} ---")
+        self.dashboardInterface.status_start(f"Executing Plan: {plan.title}")
 
         for step in plan.steps:
             self.terminal.append_log(f"Step: {step.description}")

@@ -1,11 +1,20 @@
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QComboBox, QSlider
+from PySide6.QtCore import Qt, Signal, QThread
+from PySide6.QtWidgets import (
+    QWidget,
+    QVBoxLayout,
+    QHBoxLayout,
+    QComboBox,
+    QSlider,
+    QLineEdit,
+)
 
 from gui.apple_widgets import (
     AppleScrollArea,
     GlassCard,
     AppleToggle,
     AppleToast,
+    AppleButton,
+    AppleProgressBar,
     Title1,
     Title2,
     Headline,
@@ -15,6 +24,7 @@ from gui.apple_widgets import (
 from gui.apple_icons import AppIcon, icon_label
 from gui.apple_theme import AppleColors, AppleSpacing, theme_manager
 from core import app_settings
+from core.version import APP_VERSION
 
 
 class SettingsInterface(AppleScrollArea):
@@ -228,6 +238,41 @@ class SettingsInterface(AppleScrollArea):
         )
         self.vBoxLayout.addWidget(self.lazyCard)
 
+        # Gemini API Key
+        self.geminiKeyCard = GlassCard(self.view)
+        geminiLayout = QVBoxLayout(self.geminiKeyCard)
+        geminiLayout.setContentsMargins(
+            AppleSpacing.INNER_PADDING_LARGE,
+            AppleSpacing.INNER_PADDING,
+            AppleSpacing.INNER_PADDING_LARGE,
+            AppleSpacing.INNER_PADDING,
+        )
+        geminiLayout.setSpacing(AppleSpacing.TIGHT_GAP)
+
+        geminiRow = QHBoxLayout()
+        geminiLabel = Headline("Gemini API Key", self.geminiKeyCard)
+        self.geminiKeyInput = QLineEdit(self.geminiKeyCard)
+        self.geminiKeyInput.setPlaceholderText("AIza...")
+        self.geminiKeyInput.setEchoMode(QLineEdit.Password)
+        self.geminiKeyInput.setFixedWidth(320)
+        self.geminiKeyInput.setText(str(app_settings.get("gemini_api_key", "")))
+        self.geminiKeyInput.editingFinished.connect(self._on_gemini_key_changed)
+
+        geminiRow.addWidget(geminiLabel)
+        geminiRow.addStretch(1)
+        geminiRow.addWidget(self.geminiKeyInput)
+
+        geminiDesc = Caption1(
+            "API key for Gemini 2.0 Flash (AI Advisor explanations and Copilot). "
+            "Get a free key at aistudio.google.com.",
+            self.geminiKeyCard,
+        )
+        geminiDesc.setStyleSheet(f"color: {AppleColors.DARK_TEXT_SECONDARY};")
+
+        geminiLayout.addLayout(geminiRow)
+        geminiLayout.addWidget(geminiDesc)
+        self.vBoxLayout.addWidget(self.geminiKeyCard)
+
         # ── Safety ─────────────────────────────────────────────────────
         self._add_section_header("Safety & Security", AppIcon.CERTIFICATE)
 
@@ -246,6 +291,99 @@ class SettingsInterface(AppleScrollArea):
             default=True,
         )
         self.vBoxLayout.addWidget(self.quarantineCard)
+
+        # ── Updates ────────────────────────────────────────────────────
+        self._add_section_header("Updates", AppIcon.UPDATE)
+
+        self.updateCard = GlassCard(self.view)
+        updateLayout = QVBoxLayout(self.updateCard)
+        updateLayout.setContentsMargins(
+            AppleSpacing.INNER_PADDING_LARGE,
+            AppleSpacing.INNER_PADDING,
+            AppleSpacing.INNER_PADDING_LARGE,
+            AppleSpacing.INNER_PADDING,
+        )
+        updateLayout.setSpacing(AppleSpacing.ELEMENT_GAP)
+
+        # Version row
+        versionRow = QHBoxLayout()
+        versionLabel = Headline("Current Version", self.updateCard)
+        self.versionValueLabel = Caption1(f"v{APP_VERSION}", self.updateCard)
+        self.versionValueLabel.setStyleSheet(
+            f"color: {AppleColors.GREEN_DARK}; font-weight: bold;"
+        )
+        versionRow.addWidget(versionLabel)
+        versionRow.addStretch(1)
+        versionRow.addWidget(self.versionValueLabel)
+        updateLayout.addLayout(versionRow)
+
+        # Status label
+        self.updateStatusLabel = Body("", self.updateCard)
+        self.updateStatusLabel.setStyleSheet(
+            f"color: {AppleColors.DARK_TEXT_SECONDARY};"
+        )
+        self.updateStatusLabel.hide()
+        updateLayout.addWidget(self.updateStatusLabel)
+
+        # Progress bar (hidden by default)
+        self.updateProgressBar = AppleProgressBar(self.updateCard)
+        self.updateProgressBar.setRange(0, 100)
+        self.updateProgressBar.setValue(0)
+        self.updateProgressBar.hide()
+        updateLayout.addWidget(self.updateProgressBar)
+
+        # Buttons row
+        btnRow = QHBoxLayout()
+        self.checkUpdateBtn = AppleButton("Check for Updates", parent=self.updateCard)
+        self.checkUpdateBtn.clicked.connect(self._on_check_update)
+
+        self.installUpdateBtn = AppleButton(
+            "Download && Install", parent=self.updateCard
+        )
+        self.installUpdateBtn.hide()
+        self.installUpdateBtn.clicked.connect(self._on_install_update)
+
+        btnRow.addWidget(self.checkUpdateBtn)
+        btnRow.addWidget(self.installUpdateBtn)
+        btnRow.addStretch(1)
+        updateLayout.addLayout(btnRow)
+
+        # Release notes (hidden by default)
+        self.releaseNotesLabel = Caption1("", self.updateCard)
+        self.releaseNotesLabel.setWordWrap(True)
+        self.releaseNotesLabel.setStyleSheet(
+            f"color: {AppleColors.DARK_TEXT_SECONDARY};"
+        )
+        self.releaseNotesLabel.hide()
+        updateLayout.addWidget(self.releaseNotesLabel)
+
+        self.vBoxLayout.addWidget(self.updateCard)
+
+        # ── About ──────────────────────────────────────────────────────
+        self._add_section_header("About", AppIcon.INFO)
+
+        self.aboutCard = GlassCard(self.view)
+        aboutLayout = QVBoxLayout(self.aboutCard)
+        aboutLayout.setContentsMargins(
+            AppleSpacing.INNER_PADDING_LARGE,
+            AppleSpacing.INNER_PADDING,
+            AppleSpacing.INNER_PADDING_LARGE,
+            AppleSpacing.INNER_PADDING,
+        )
+        aboutLayout.setSpacing(AppleSpacing.TIGHT_GAP)
+        aboutText = Caption1(
+            f"AI Storage Optimizer v{APP_VERSION}\n"
+            "Intelligent storage management powered by machine learning.\n"
+            "github.com/newone-prog/AI-storage-optimizer",
+            self.aboutCard,
+        )
+        aboutText.setWordWrap(True)
+        aboutText.setStyleSheet(f"color: {AppleColors.DARK_TEXT_SECONDARY};")
+        aboutLayout.addWidget(aboutText)
+        self.vBoxLayout.addWidget(self.aboutCard)
+
+        # Store pending update info
+        self._pending_update = None
 
         # ── Stretch ────────────────────────────────────────────────────
         self.vBoxLayout.addStretch(1)
@@ -332,6 +470,15 @@ class SettingsInterface(AppleScrollArea):
             parent=self.window() if self.window() else self,
         )
 
+    def _on_gemini_key_changed(self):
+        key = self.geminiKeyInput.text().strip()
+        app_settings.save_settings({"gemini_api_key": key})
+        AppleToast.info(
+            "Gemini API Key",
+            "API key saved. AI Advisor and Copilot will use it on the next request.",
+            parent=self.window() if self.window() else self,
+        )
+
     def get_settings(self) -> dict:
         """Return current settings as a dictionary."""
         return {
@@ -344,6 +491,7 @@ class SettingsInterface(AppleScrollArea):
             "auto_restore_point": self.restorePointToggle.isChecked(),
             "quarantine_mode": self.quarantineToggle.isChecked(),
             "acrylic_effect": self.acrylicToggle.isChecked(),
+            "gemini_api_key": self.geminiKeyInput.text().strip(),
         }
 
     def _auto_save(self):
@@ -376,3 +524,212 @@ class SettingsInterface(AppleScrollArea):
             if model in self.embeddingCombo.itemText(i):
                 self.embeddingCombo.setCurrentIndex(i)
                 break
+
+    # ── OTA Update Handlers ────────────────────────────────────────────
+
+    def _on_check_update(self):
+        """Start a background thread to check GitHub for updates."""
+        self.checkUpdateBtn.setEnabled(False)
+        self.checkUpdateBtn.setText("Checking...")
+        self.updateStatusLabel.setText("Contacting GitHub repository...")
+        self.updateStatusLabel.setStyleSheet(
+            f"color: {AppleColors.DARK_TEXT_SECONDARY};"
+        )
+        self.updateStatusLabel.show()
+        self.installUpdateBtn.hide()
+        self.releaseNotesLabel.hide()
+
+        self._update_worker = _UpdateCheckWorker()
+        self._update_worker.finished.connect(self._on_check_result)
+        self._update_worker.start()
+
+    def _on_check_result(self, update_info):
+        """Handle the result of the update check."""
+        self.checkUpdateBtn.setEnabled(True)
+        self.checkUpdateBtn.setText("Check for Updates")
+
+        if update_info is None:
+            self.updateStatusLabel.setText("You are on the latest version.")
+            self.updateStatusLabel.setStyleSheet(f"color: {AppleColors.GREEN_DARK};")
+            AppleToast.success(
+                "Up to Date",
+                f"AI Storage Optimizer v{APP_VERSION} is the latest version.",
+                parent=self.window() if self.window() else self,
+            )
+            return
+
+        # An update is available
+        self._pending_update = update_info
+        n_changed = update_info.get("total_changed", 0)
+        n_deleted = len(update_info.get("deleted", []))
+        sha_short = update_info.get("commit_sha", "unknown")[:8]
+        self.updateStatusLabel.setText(
+            f"Update available: {n_changed} file(s) changed, "
+            f"{n_deleted} removed  (commit {sha_short})"
+        )
+        self.updateStatusLabel.setStyleSheet(
+            f"color: {AppleColors.ORANGE_DARK}; font-weight: bold;"
+        )
+
+        # Show summary in release notes area
+        changed_paths = [c["path"] for c in update_info.get("changed", [])[:10]]
+        summary = "Changed files:\n" + "\n".join(f"  - {p}" for p in changed_paths)
+        if n_changed > 10:
+            summary += f"\n  ... and {n_changed - 10} more"
+        if n_deleted:
+            deleted_paths = update_info.get("deleted", [])[:5]
+            summary += "\n\nRemoved files:\n" + "\n".join(
+                f"  - {p}" for p in deleted_paths
+            )
+            if n_deleted > 5:
+                summary += f"\n  ... and {n_deleted - 5} more"
+        self.releaseNotesLabel.setText(summary)
+        self.releaseNotesLabel.show()
+
+        self.installUpdateBtn.show()
+
+        AppleToast.info(
+            "Update Available",
+            f"{n_changed} file(s) changed (commit {sha_short}). Ready to download.",
+            parent=self.window() if self.window() else self,
+        )
+
+    def _on_install_update(self):
+        """Download and install the pending update."""
+        if not self._pending_update:
+            return
+
+        self.installUpdateBtn.setEnabled(False)
+        self.installUpdateBtn.setText("Downloading...")
+        self.checkUpdateBtn.setEnabled(False)
+        self.updateProgressBar.setValue(0)
+        self.updateProgressBar.show()
+        self.updateStatusLabel.setText("Downloading changed files...")
+        self.updateStatusLabel.setStyleSheet(f"color: {AppleColors.BLUE_DARK};")
+
+        self._download_worker = _UpdateDownloadWorker(self._pending_update)
+        self._download_worker.progress.connect(self._on_download_progress)
+        self._download_worker.finished.connect(self._on_download_finished)
+        self._download_worker.error.connect(self._on_download_error)
+        self._download_worker.start()
+
+    def _on_download_progress(self, percent):
+        self.updateProgressBar.setValue(percent)
+        self.updateStatusLabel.setText(f"Downloading changed files... {percent}%")
+
+    def _on_download_finished(self, staging_path):
+        self.updateProgressBar.setValue(100)
+        self.updateStatusLabel.setText(
+            "Download complete. Applying update -- the app will restart..."
+        )
+        self.updateStatusLabel.setStyleSheet(
+            f"color: {AppleColors.GREEN_DARK}; font-weight: bold;"
+        )
+
+        AppleToast.success(
+            "Update Downloaded",
+            "Applying update and restarting...",
+            parent=self.window() if self.window() else self,
+        )
+
+        # Small delay so the user can read the toast, then apply
+        from PySide6.QtCore import QTimer
+        from pathlib import Path
+
+        QTimer.singleShot(
+            1500,
+            lambda: self._apply_update(Path(staging_path)),
+        )
+
+    def _apply_update(self, staging_dir):
+        from core.updater import apply_update
+
+        apply_update(staging_dir)
+
+    def _on_download_error(self, error_msg):
+        self.installUpdateBtn.setEnabled(True)
+        self.installUpdateBtn.setText("Download && Install")
+        self.checkUpdateBtn.setEnabled(True)
+        self.updateProgressBar.hide()
+        self.updateStatusLabel.setText(f"Download failed: {error_msg}")
+        self.updateStatusLabel.setStyleSheet(f"color: {AppleColors.RED_DARK};")
+        AppleToast.info(
+            "Update Failed",
+            str(error_msg),
+            parent=self.window() if self.window() else self,
+        )
+
+    def check_for_update_silent(self):
+        """Called at app startup -- checks without user interaction.
+        If an update is found, shows a toast but does NOT auto-install."""
+        self._silent_worker = _UpdateCheckWorker()
+        self._silent_worker.finished.connect(self._on_silent_check_result)
+        self._silent_worker.start()
+
+    def _on_silent_check_result(self, update_info):
+        if update_info is None:
+            return  # Already up to date, do nothing
+        self._pending_update = update_info
+        n_changed = update_info.get("total_changed", 0)
+        sha_short = update_info.get("commit_sha", "unknown")[:8]
+        self.updateStatusLabel.setText(
+            f"Update available: {n_changed} file(s) changed  (commit {sha_short})"
+        )
+        self.updateStatusLabel.setStyleSheet(
+            f"color: {AppleColors.ORANGE_DARK}; font-weight: bold;"
+        )
+        self.updateStatusLabel.show()
+        self.installUpdateBtn.show()
+
+        AppleToast.info(
+            "Update Available",
+            f"{n_changed} file(s) changed. Go to Settings to install.",
+            parent=self.window() if self.window() else self,
+        )
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# Background Workers (QThread) for non-blocking update operations
+# ═══════════════════════════════════════════════════════════════════════
+
+
+class _UpdateCheckWorker(QThread):
+    """Check the GitHub repo tree for changed files."""
+
+    finished = Signal(object)  # dict | None
+
+    def run(self):
+        from core.updater import check_for_update
+
+        result = check_for_update()
+        self.finished.emit(result)
+
+
+class _UpdateDownloadWorker(QThread):
+    """Download changed files from the repo with progress reporting."""
+
+    progress = Signal(int)  # 0-100 percent
+    finished = Signal(str)  # path to staging directory
+    error = Signal(str)  # error message
+
+    def __init__(self, update_info: dict, parent=None):
+        super().__init__(parent)
+        self._update_info = update_info
+
+    def run(self):
+        from core.updater import download_updates
+
+        def _progress_cb(done, total):
+            if total > 0:
+                pct = min(int(done / total * 100), 100)
+            else:
+                pct = 0
+            self.progress.emit(pct)
+
+        try:
+            staging_dir = download_updates(
+                self._update_info, progress_callback=_progress_cb
+            )
+            self.finished.emit(str(staging_dir))
+        except Exception as exc:
+            self.error.emit(str(exc))

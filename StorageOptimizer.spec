@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 """
-PyInstaller spec for Storage Optimizer
+PyInstaller spec for AI Storage Optimizer
 Builds a single-folder release with all dependencies bundled.
 """
 
@@ -49,6 +49,8 @@ hiddenimports = [
     'requests',
     'win32com',
     'win32com.client',
+    'packaging',
+    'packaging.version',
 
     # qfluentwidgets
     'qfluentwidgets',
@@ -80,6 +82,8 @@ hiddenimports = [
     'core.time_machine',
     'core.app_settings',
     'core.dev_mode',
+    'core.version',
+    'core.updater',
     'gui',
     'gui.fluent_app',
     'gui.apple_theme',
@@ -136,7 +140,7 @@ a = Analysis(
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
     cipher=block_cipher,
-    noarchive=False,
+    noarchive=True,       # Extract .pyc as individual files so OTA can update them
 )
 
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
@@ -146,7 +150,8 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='StorageOptimizer',
+    name='AIStorageOptimizer',
+    icon='icon.ico',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -169,5 +174,5 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name='StorageOptimizer',
+    name='AIStorageOptimizer',
 )

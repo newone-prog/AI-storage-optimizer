@@ -30,18 +30,42 @@ def is_admin():
         return False
 
 
-# Ensure the script runs in its own directory, specifically for UAC 'runas' elevation
+def is_frozen():
+    """Check if running as a PyInstaller bundle."""
+    return getattr(sys, "frozen", False)
+
+
+def hide_console_window():
+    """
+    Hide the console window that opens alongside the GUI.
+    Works for both development (python main.py) and when
+    re-launched via ShellExecuteW for admin elevation.
+    """
+    try:
+        hwnd = ctypes.windll.kernel32.GetConsoleWindow()
+        if hwnd:
+            SW_HIDE = 0
+            ctypes.windll.user32.ShowWindow(hwnd, SW_HIDE)
+    except Exception:
+        pass
+
+
+# Ensure the script runs in its own directory
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 try:
-    # Check and request Admin
-    if not is_admin():
+    # When running as a frozen .exe, the UAC manifest already handles elevation
+    # (uac_admin=True in the .spec file). Only do manual elevation when running
+    # as a plain .py script during development.
+    if not is_admin() and not is_frozen():
         print("Requesting administrator privileges...")
-        # Add a flag to indicate we are trying to elevate
         ctypes.windll.shell32.ShellExecuteW(
             None, "runas", sys.executable, " ".join(sys.argv), None, 1
         )
         sys.exit()
+
+    # Hide the console window -- all output goes to the in-app terminal now
+    hide_console_window()
 
     # Create the application BEFORE importing any GUI modules
     app = QApplication(sys.argv)

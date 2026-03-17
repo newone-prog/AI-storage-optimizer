@@ -1,101 +1,94 @@
+"""
+SLM Processor — provides natural language explanations for storage anomalies.
+
+Uses Gemini 2.0 Flash via REST API for high-quality explanations,
+with a robust template-based fallback if the API is unavailable.
+"""
+
 import os
-import gc
-
-try:
-    import torch
-
-    TORCH_AVAILABLE = True
-except ImportError:
-    TORCH_AVAILABLE = False
-
-from core.gpu_utils import gpu_manager
 from utils.logger import get_logger
 
 logger = get_logger("SLMProcessor")
 
 
+# ── Template-based fallback responses ─────────────────────────────────
+_TEMPLATES = {
+    "Stale Cache": (
+        "Stale cache files ({size_gb:.2f} GB) in {location} are leftover "
+        "temporary data that Windows and applications no longer need. "
+        "Deleting them is safe and will free up disk space without affecting "
+        "application functionality - caches are rebuilt automatically as needed."
+    ),
+    "Node/Pip Dependencies": (
+        "Developer dependency folders ({size_gb:.2f} GB) in {location} contain "
+        "packages from previous projects. These can be safely removed and "
+        "reinstalled with 'npm install' or 'pip install' when needed. "
+        "Removing unused node_modules and .venv folders is a common cleanup step."
+    ),
+    "Orphaned File": (
+        "This orphaned file ({size_gb:.2f} GB at {location}) appears to belong "
+        "to a program that has been uninstalled. It is no longer serving any "
+        "purpose and can be safely deleted to reclaim disk space."
+    ),
+}
+
+_DEFAULT_TEMPLATE = (
+    "These {anomaly_type} files are consuming {size_gb:.2f} GB at {location}. "
+    "They can be safely removed to free up disk space."
+)
+
+
 class SLMProcessor:
-    """Provides natural language explanations for storage anomalies using a local Small Language Model."""
+    """Provides natural language explanations for storage anomalies using Gemini AI."""
 
     def __init__(self):
-        self.device = "cuda:0" if (TORCH_AVAILABLE and gpu_manager.has_gpu) else "cpu"
-        self.model = None
-        self.tokenizer = None
-        self.is_loaded = False
+        self.is_loaded = True  # Always ready — no model to load
+        logger.info("SLM Processor initialized (Gemini 2.0 Flash backend)")
 
-    def _load_model(self):
-        if self.is_loaded:
-            return
-        logger.info("Initializing Local SLM Engine (Flan-T5-Small) for reasoning...")
-        try:
-            from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
-
-            # We use a very tiny model (~308MB) to prevent OOM and massive downloads,
-            # while still proving out the concept of neural text generation for the user.
-            # NOTE: The "text2text-generation" pipeline was removed in transformers v5.x,
-            # so we load the seq2seq model directly.
-            model_name = "google/flan-t5-small"
-            self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-            if "cuda" in self.device:
-                try:
-                    self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name, device_map="balanced")
-                except ValueError:
-                    self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(self.device)
-            else:
-                self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(self.device)
-            self.is_loaded = True
-            logger.info("SLM Engine loaded and ready.")
-        except ImportError:
-            logger.warning("transformers package not available for SLM.")
-            self.is_loaded = False
-        except Exception as e:
-            logger.error(f"Failed to load SLM: {e}")
-            self.is_loaded = False
+    def _template_fallback(
+        self, anomaly_type: str, item_path: str, size_gb: float
+    ) -> str:
+        """Generate a template-based explanation when the API is unavailable."""
+        location = os.path.basename(item_path)
+        template = _TEMPLATES.get(anomaly_type, _DEFAULT_TEMPLATE)
+        return template.format(
+            anomaly_type=anomaly_type,
+            size_gb=size_gb,
+            location=location,
+        )
 
     def generate_explanation(
         self, anomaly_type: str, item_path: str, size_gb: float
     ) -> str:
         """Translates technical storage telemetry into human-readable advice."""
-        if not TORCH_AVAILABLE:
-            return f"These {anomaly_type} files are consuming {size_gb:.2f} GB at {os.path.basename(item_path)}. Safely removable."
-
-        if not self.is_loaded:
-            try:
-                self._load_model()
-            except Exception:
-                pass
-
-        # If the local model refuses to load (no RAM, bad install), fallback to strong template heuristic
-        if not self.is_loaded or not self.model:
-            return f"These {anomaly_type} files are consuming {size_gb:.2f} GB at {os.path.basename(item_path)}. Safely removable."
-
-        prompt = f"Briefly explain why it is safe for a Windows user to delete {size_gb:.2f} GB of {anomaly_type} files located at {os.path.basename(item_path)}."
-
+        # Try Gemini first
         try:
-            inputs = self.tokenizer(prompt, return_tensors="pt").to(self.device)
-            with torch.no_grad():
-                outputs = self.model.generate(
-                    **inputs, max_new_tokens=60, do_sample=True, temperature=0.7
-                )
-            response = self.tokenizer.decode(
-                outputs[0], skip_special_tokens=True
-            ).strip()
+            from core.gemini_client import generate as gemini_generate
 
-            # Formatting and fallback check
-            if len(response) < 15:
-                response = f"Deleting these {anomaly_type} files ({size_gb:.2f} GB) will safely free up space."
+            prompt = (
+                f"You are a Windows storage optimization expert. In 1-2 concise sentences, "
+                f"explain why it is safe for a user to delete {size_gb:.2f} GB of "
+                f"{anomaly_type} files located at '{os.path.basename(item_path)}'. "
+                f"Be reassuring and specific about why these files are safe to remove."
+            )
 
-            # Capitalize first letter
-            return response[0].upper() + response[1:]
+            response = gemini_generate(
+                prompt,
+                max_tokens=80,
+                temperature=0.7,
+                timeout=10,
+            )
+
+            if response and len(response) > 15:
+                # Capitalize first letter and return
+                return response[0].upper() + response[1:]
+
         except Exception as e:
-            logger.error(f"SLM text generation failed: {e}")
-            return f"These {anomaly_type} files are consuming {size_gb:.2f} GB at {os.path.basename(item_path)}. Safe to erase."
+            logger.warning(f"Gemini call failed, using template fallback: {e}")
+
+        # Fallback to templates
+        return self._template_fallback(anomaly_type, item_path, size_gb)
 
     def release_model(self):
-        del self.model
-        del self.tokenizer
-        self.model = None
-        self.tokenizer = None
-        self.is_loaded = False
-        gc.collect()
-        gpu_manager.free_vram()
+        """No-op — no local model to release. Kept for API compatibility."""
+        pass

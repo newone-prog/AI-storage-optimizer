@@ -3528,3 +3528,422 @@ At line:1 char:1
 2026-03-16 23:40:28,201 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
 2026-03-16 23:40:28,202 - AIAdvisor - INFO - Deep AI Analysis triggered.
 2026-03-16 23:40:28,655 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
+2026-03-17 15:02:31,824 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 15:02:32,090 - AppSettings - INFO - Settings loaded from C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 15:04:40,626 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 15:05:31,347 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-17 15:05:31,348 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-17 15:05:31,354 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-17 15:07:46,431 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 15:07:46,558 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-17 15:07:46,560 - SLMProcessor - INFO - Initializing Local SLM Engine (Flan-T5-Small) for reasoning...
+2026-03-17 15:17:42,343 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 15:17:42,637 - AppSettings - INFO - Settings loaded from C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 15:18:19,118 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-17 15:18:58,614 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 15:19:13,723 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-17 15:19:13,724 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-17 15:19:13,758 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-17 15:19:32,168 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
+2026-03-17 15:22:44,608 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 15:23:26,909 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 15:23:27,223 - AppSettings - INFO - Settings loaded from C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 15:25:00,588 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 15:25:00,739 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-17 15:25:00,742 - SLMProcessor - INFO - Initializing Local SLM Engine (Flan-T5-Small) for reasoning...
+2026-03-17 15:26:03,123 - SLMProcessor - ERROR - Failed to load SLM: [WinError 3] The system cannot find the path specified: 'C:\\Users\\devan\\.cache\\huggingface\\hub'
+2026-03-17 15:42:50,912 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 15:42:50,951 - AppSettings - INFO - Settings loaded from C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 15:42:57,617 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-17 15:43:01,769 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 15:43:01,782 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 15:43:01,794 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 15:43:01,884 - CopilotMemory - INFO - CopilotMemory database tables verified.
+2026-03-17 15:43:01,885 - CopilotMemory - INFO - CopilotMemory initialized | session=efacf853-18c | db=C:\Users\devan\AppData\Local\StorageOptimizer\copilot_memory.db
+2026-03-17 15:43:01,888 - CopilotBrain - INFO - No brain file found. Starting fresh.
+2026-03-17 15:43:01,889 - CopilotBrain - INFO - Active intents rebuilt: 25 total (25 base + 0 new)
+2026-03-17 15:43:01,889 - CopilotBrain - INFO - CopilotBrain initialized | brain_file=C:\Users\devan\AppData\Roaming\StorageOptimizer\copilot_brain.json
+2026-03-17 15:43:01,890 - AICopilot - INFO - AI Copilot v3 initialized (self-improving reasoning engine)
+2026-03-17 15:43:05,791 - core.updater - WARNING - Update check failed: HTTP Error 404: Not Found
+2026-03-17 15:43:08,978 - Scanner - INFO - Starting comprehensive storage scan...
+2026-03-17 15:43:08,978 - Scanner - INFO - Taking process snapshot for safety checks...
+2026-03-17 15:43:09,790 - Scanner - INFO - Detected 81 running processes
+2026-03-17 15:43:09,790 - Scanner - INFO - Scanning User Temp: C:\Users\devan\AppData\Local\Temp
+2026-03-17 15:43:09,939 - Scanner - INFO - Scanning Windows Temp: C:\WINDOWS\Temp
+2026-03-17 15:43:09,948 - Scanner - INFO - Scanning Crash Dumps: C:\Users\devan\AppData\Local\CrashDumps
+2026-03-17 15:43:09,951 - Scanner - INFO - Scanning Windows Update Cache: C:\WINDOWS\SoftwareDistribution\Download
+2026-03-17 15:43:09,953 - Scanner - INFO - Scanning Windows Error Reporting (System): C:\ProgramData\Microsoft\Windows\WER\ReportArchive
+2026-03-17 15:43:09,954 - Scanner - INFO - Scanning Windows Error Reporting (System Queue): C:\ProgramData\Microsoft\Windows\WER\ReportQueue
+2026-03-17 15:43:09,955 - Scanner - INFO - Scanning Thumbnail Cache: C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer
+2026-03-17 15:43:09,962 - Scanner - INFO - Scanning Font Cache: C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache
+2026-03-17 15:43:09,966 - Scanner - INFO - Scanning Windows Installer Patch Cache: C:\WINDOWS\Installer\$PatchCache$
+2026-03-17 15:43:09,968 - Scanner - INFO - Scanning Windows Debug Dumps: C:\WINDOWS\Minidump
+2026-03-17 15:43:09,969 - Scanner - INFO - Scanning CBS Logs: C:\WINDOWS\Logs\CBS
+2026-03-17 15:43:09,971 - Scanner - INFO - Scanning Panther Logs: C:\WINDOWS\Panther
+2026-03-17 15:43:09,973 - Scanner - INFO - Scanning Windows Setup Logs: C:\WINDOWS\Logs\WindowsUpdate
+2026-03-17 15:43:09,982 - Scanner - INFO - Scanning DISM Logs: C:\WINDOWS\Logs\DISM
+2026-03-17 15:43:09,984 - Scanner - INFO - Skipping 'Chrome Cache' -- Chrome is running
+2026-03-17 15:43:09,985 - Scanner - INFO - Skipping 'Chrome Code Cache' -- Chrome is running
+2026-03-17 15:43:09,986 - Scanner - INFO - Skipping 'Chrome GPU Cache' -- Chrome is running
+2026-03-17 15:43:09,987 - Scanner - INFO - Skipping 'Chrome Service Worker Cache' -- Chrome is running
+2026-03-17 15:43:09,990 - Scanner - INFO - Scanning Edge Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+2026-03-17 15:43:09,992 - Scanner - INFO - Scanning Edge Code Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache
+2026-03-17 15:43:09,994 - Scanner - INFO - Scanning Edge GPU Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\ShaderCache
+2026-03-17 15:43:09,997 - Scanner - INFO - Scanning Edge Service Worker Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage
+2026-03-17 15:43:10,640 - Scanner - INFO - Scanning Pip Cache: C:\Users\devan\AppData\Local\pip\cache
+2026-03-17 15:43:10,681 - Scanner - INFO - Scanning NPM Cache: C:\Users\devan\AppData\Local\npm-cache
+2026-03-17 15:43:31,653 - Scanner - INFO - Scanning NVIDIA Shader Cache (DX): C:\Users\devan\AppData\Local\NVIDIA\DXCache
+2026-03-17 15:43:31,671 - Scanner - INFO - Scanning NVIDIA Shader Cache (GL): C:\Users\devan\AppData\Local\NVIDIA\GLCache
+2026-03-17 15:43:31,679 - Scanner - INFO - Scanning TypeScript Build Info: C:\Users\devan\AppData\Local\Microsoft\TypeScript
+2026-03-17 15:43:31,682 - Scanner - INFO - Scanning VS Code User Cache: C:\Users\devan\AppData\Roaming\Code\Cache
+2026-03-17 15:43:31,684 - Scanner - INFO - Scanning VS Code User CachedData: C:\Users\devan\AppData\Roaming\Code\CachedData
+2026-03-17 15:43:31,686 - Scanner - INFO - Scanning VS Code Logs: C:\Users\devan\AppData\Roaming\Code\logs
+2026-03-17 15:43:31,690 - Scanner - INFO - Scanning OneDrive Logs: C:\Users\devan\AppData\Local\Microsoft\OneDrive\logs
+2026-03-17 15:43:31,694 - Scanner - INFO - Scanning Steam HTML Cache: C:\Users\devan\AppData\Local\Steam\htmlcache
+2026-03-17 15:43:34,146 - Scanner - INFO - Scanning Windows Installer Temp: C:\ProgramData\Microsoft\Windows\WER\Temp
+2026-03-17 15:43:34,147 - Scanner - INFO - Scanning Downloads Installer Leftovers: C:\Users\devan\Downloads
+2026-03-17 15:43:34,150 - Scanner - INFO - Scanning Temp Internet Files: C:\Users\devan\AppData\Local\Microsoft\Windows\INetCache
+2026-03-17 15:43:34,152 - Scanner - INFO - Scanning Windows Notifications: C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications
+2026-03-17 15:43:34,155 - Scanner - INFO - Scanning Windows Action Center: C:\Users\devan\AppData\Local\Microsoft\Windows\ActionCenterCache
+2026-03-17 15:43:34,157 - Scanner - INFO - Scanning Windows Defender Scan Logs: C:\ProgramData\Microsoft\Windows Defender\Scans\History
+2026-03-17 15:43:34,175 - Scanner - INFO - Scanning USOShared Logs: C:\ProgramData\USOShared\Logs
+2026-03-17 15:43:34,176 - Scanner - INFO - Scanning Windows Setup API Logs: C:\ProgramData\Microsoft\Windows\WER\Temp
+2026-03-17 15:43:34,177 - Scanner - INFO - Scanning D3DSCache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-17 15:43:34,183 - Scanner - INFO - Scanning Connected Devices Platform: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-17 15:43:34,189 - Scanner - INFO - Scanning Windows Defender Temp: C:\ProgramData\Microsoft\Windows Defender\LocalCopy
+2026-03-17 15:43:34,191 - Scanner - INFO - Scanning Windows Package Manager Logs: C:\Users\devan\AppData\Local\Packages
+2026-03-17 15:44:16,215 - Scanner - INFO - Scanning Old Desktop Screenshots: C:\Users\devan\Pictures\Screenshots
+2026-03-17 15:44:16,228 - Scanner - INFO - Scanning Epic Games Logs: C:\Users\devan\AppData\Local\EpicGamesLauncher\Saved\Logs
+2026-03-17 15:44:16,239 - Scanner - INFO - Scanning DirectX Shader Cache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-17 15:44:16,245 - Scanner - INFO - Scanning Zoom Cache: C:\Users\devan\AppData\Local\Zoom\data
+2026-03-17 15:44:20,251 - Scanner - INFO - Scanning OBS Studio Logs: C:\Users\devan\AppData\Roaming\obs-studio\logs
+2026-03-17 15:44:20,253 - Scanner - INFO - Scanning OBS Studio Crash Logs: C:\Users\devan\AppData\Roaming\obs-studio\crashes
+2026-03-17 15:44:24,572 - Scanner - INFO - Skipping leftover 'Zoom' -- appears still installed in C:\Users\devan\AppData\Roaming
+2026-03-17 15:44:31,688 - Scanner - INFO - Skipping leftover 'zoom' -- appears still installed in C:\Users\devan\AppData\Roaming
+2026-03-17 15:44:33,569 - Scanner - INFO - Scan complete. Found 32 active targets.
+2026-03-17 15:44:33,570 - Scanner - INFO - Potential freeable space: 9.62 GB
+2026-03-17 15:44:33,572 - Scanner - INFO - Skipped 4 targets (apps running): Chrome Cache, Chrome Code Cache, Chrome GPU Cache, Chrome Service Worker Cache
+2026-03-17 15:44:33,572 - Relocator - INFO - Scanning for relocatable advanced caches...
+2026-03-17 15:44:50,019 - Relocator - DEBUG - Found relocatable NPM Cache sized 281.00 MB
+2026-03-17 15:44:50,030 - Relocator - DEBUG - Found relocatable Pip Cache sized 0.04 MB
+2026-03-17 15:44:50,031 - DevAnalyzer - INFO - Scanning for developer environments...
+2026-03-17 15:44:50,035 - DeepScanner - INFO - Scanning for large files / anomalies...
+2026-03-17 15:44:50,036 - SecurityScanner - INFO - Scanning Autostart persistence (Startup folder)
+2026-03-17 15:44:50,208 - DigitalTwin - INFO - Digital Twin captured state: CPU 0.0%, RAM 13.30GB
+2026-03-17 15:44:50,654 - DigitalTwin - INFO - Digital Twin tracked: Chrome usage is 1011.66 MB
+2026-03-17 15:44:50,780 - DigitalTwin - INFO - Digital Twin tracked: Discord usage is 506.62 MB
+2026-03-17 15:44:50,963 - DigitalTwin - INFO - Digital Twin tracked: VS Code usage is 318.89 MB
+2026-03-17 15:44:51,024 - DigitalTwin - INFO - Digital Twin tracked: NVIDIA usage is 4.64 MB
+2026-03-17 15:44:51,592 - DigitalTwin - INFO - Digital Twin tracked: Steam usage is 2005.92 MB
+2026-03-17 15:44:51,658 - StorageTracker - INFO - Storage telemetry snapshot recorded.
+2026-03-17 15:44:51,863 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-17 15:44:51,864 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-17 15:45:29,701 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
+2026-03-17 15:48:45,013 - Cleaner - INFO - Starting cleanup (Dry Run: False)
+2026-03-17 15:48:45,014 - Cleaner - INFO - Creating restore point on E:\ drive...
+2026-03-17 15:49:34,369 - Cleaner - INFO - Restore point created: E:\StorageOptimizer_RestorePoints\RP_20260317_154845 (74646 files, 8.8 GB)
+2026-03-17 15:49:34,391 - Cleaner - INFO - Restore point saved: E:\StorageOptimizer_RestorePoints\RP_20260317_154845
+2026-03-17 15:49:34,391 - Cleaner - INFO - Cleaning: CBS Logs -> C:\WINDOWS\Logs\CBS
+2026-03-17 15:49:34,392 - Cleaner - INFO - Cleaning: C:\WINDOWS\Logs\CBS (Dry Run: False)
+2026-03-17 15:49:34,394 - Cleaner - INFO - Cleaning: Connected Devices Platform -> C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-17 15:49:34,397 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform (Dry Run: False)
+2026-03-17 15:49:34,739 - Cleaner - DEBUG - Could not remove directory: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform\00c514d2dc349899
+2026-03-17 15:49:35,227 - Cleaner - INFO - Cleaning: DISM Logs -> C:\WINDOWS\Logs\DISM
+2026-03-17 15:49:35,228 - Cleaner - WARNING - HARD BLOCKED (Windows/Microsoft): C:\WINDOWS\Logs\DISM
+2026-03-17 15:49:35,231 - Cleaner - INFO - Cleaning: Edge Service Worker Cache -> C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage
+2026-03-17 15:49:36,522 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage (Dry Run: False)
+2026-03-17 15:49:49,881 - Cleaner - INFO - Cleaning: Font Cache -> C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache
+2026-03-17 15:49:49,881 - Cleaner - INFO - Cleaning: C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache (Dry Run: False)
+2026-03-17 15:49:49,887 - Cleaner - INFO - Cleaning: Leftover (Roaming): Adobe -> C:\Users\devan\AppData\Roaming\Adobe
+2026-03-17 15:49:50,544 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Roaming\Adobe (Dry Run: False)
+2026-03-17 15:49:55,125 - Cleaner - DEBUG - SKIPPED dir (contains critical files): C:\Users\devan\AppData\Roaming\Adobe\UXP
+2026-03-17 15:49:55,125 - Cleaner - INFO - Cleaning: NPM Cache -> C:\Users\devan\AppData\Local\npm-cache
+2026-03-17 15:49:55,126 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\npm-cache (Dry Run: False)
+2026-03-17 15:56:31,702 - core.updater - WARNING - Update check failed: HTTP Error 404: Not Found
+2026-03-17 15:56:36,709 - core.updater - WARNING - Update check failed: HTTP Error 404: Not Found
+2026-03-17 15:56:37,777 - core.updater - WARNING - Update check failed: HTTP Error 404: Not Found
+2026-03-17 16:19:02,893 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:19:36,685 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:38:23,880 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:38:23,931 - SLMProcessor - INFO - SLM Processor initialized (Gemini 2.0 Flash backend)
+2026-03-17 16:38:25,856 - GeminiClient - WARNING - Gemini rate limited (429) on attempt 1/2, retrying in 2s...
+2026-03-17 16:38:28,053 - GeminiClient - WARNING - Gemini rate limited (429) on attempt 2/2, retrying in 4s...
+2026-03-17 16:38:28,053 - GeminiClient - ERROR - Gemini rate limit exhausted after 2 attempts
+2026-03-17 16:39:16,561 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:40:44,483 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:41:20,999 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:41:34,033 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:43:03,012 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:43:09,608 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:43:51,810 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:50:53,842 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:51:16,964 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-17 16:51:16,974 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-17 16:51:17,047 - SLMProcessor - INFO - SLM Processor initialized (Gemini 2.0 Flash backend)
+2026-03-17 16:52:38,462 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
+2026-03-17 16:53:22,901 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:53:41,198 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-17 16:53:41,198 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-17 16:53:41,204 - SLMProcessor - INFO - SLM Processor initialized (Gemini 2.0 Flash backend)
+2026-03-17 16:53:56,778 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
+2026-03-17 16:53:58,237 - GeminiClient - WARNING - Gemini rate limited (429) on attempt 1/2, retrying in 2s...
+2026-03-17 16:54:00,452 - GeminiClient - WARNING - Gemini rate limited (429) on attempt 2/2, retrying in 4s...
+2026-03-17 16:54:00,452 - GeminiClient - ERROR - Gemini rate limit exhausted after 2 attempts
+2026-03-17 16:58:17,206 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 16:58:17,246 - AppSettings - INFO - Settings loaded from C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 17:01:25,516 - StorageOptimizer - INFO - Logger initialized.
+2026-03-17 17:01:25,706 - AppSettings - INFO - Settings loaded from C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 17:02:06,328 - GPUUtils - INFO - GPU Acceleration Enabled via CUDA: NVIDIA GeForce GTX 1050
+2026-03-17 17:02:12,900 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 17:02:12,914 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 17:02:12,926 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 17:02:13,023 - CopilotMemory - INFO - CopilotMemory database tables verified.
+2026-03-17 17:02:13,024 - CopilotMemory - INFO - CopilotMemory initialized | session=e1968f13-80a | db=C:\Users\devan\AppData\Local\StorageOptimizer\copilot_memory.db
+2026-03-17 17:02:13,027 - CopilotBrain - INFO - No brain file found. Starting fresh.
+2026-03-17 17:02:13,028 - CopilotBrain - INFO - Active intents rebuilt: 25 total (25 base + 0 new)
+2026-03-17 17:02:13,029 - CopilotBrain - INFO - CopilotBrain initialized | brain_file=C:\Users\devan\AppData\Roaming\StorageOptimizer\copilot_brain.json
+2026-03-17 17:02:13,029 - AICopilot - INFO - AI Copilot v3 initialized (self-improving reasoning engine)
+2026-03-17 17:02:13,033 - AICopilot - INFO - Copilot LLM Engine ready (Gemini 2.0 Flash via REST API)
+2026-03-17 17:02:17,999 - core.updater - INFO - Update available: 78 changed, 0 deleted (commit 44c13ed2)
+2026-03-17 17:02:50,122 - AppSettings - INFO - Settings saved to C:\Users\devan\AppData\Roaming\StorageOptimizer\settings.json
+2026-03-17 17:03:21,484 - AICopilot - INFO - Co-Pilot | Intent: greeting (conf=2.5) | Entities: {} | Query: hey
+2026-03-17 17:03:47,871 - AICopilot - INFO - Co-Pilot | Intent: who_are_you (conf=0.9) | Entities: {} | Query: are you connected to Gemini
+2026-03-17 17:04:51,830 - AICopilot - INFO - Co-Pilot | Intent: get_advice (conf=5.5) | Entities: {} | Query: so tell me what should i do which makes my system storage good
+2026-03-17 17:05:31,771 - Scanner - INFO - Starting comprehensive storage scan...
+2026-03-17 17:05:31,771 - Scanner - INFO - Taking process snapshot for safety checks...
+2026-03-17 17:05:32,631 - Scanner - INFO - Detected 86 running processes
+2026-03-17 17:05:32,632 - Scanner - INFO - Scanning User Temp: C:\Users\devan\AppData\Local\Temp
+2026-03-17 17:05:32,813 - Scanner - INFO - Scanning Windows Temp: C:\WINDOWS\Temp
+2026-03-17 17:05:32,819 - Scanner - INFO - Scanning Crash Dumps: C:\Users\devan\AppData\Local\CrashDumps
+2026-03-17 17:05:32,821 - Scanner - INFO - Scanning Windows Update Cache: C:\WINDOWS\SoftwareDistribution\Download
+2026-03-17 17:05:32,823 - Scanner - INFO - Scanning Windows Error Reporting (System): C:\ProgramData\Microsoft\Windows\WER\ReportArchive
+2026-03-17 17:05:32,823 - Scanner - INFO - Scanning Windows Error Reporting (System Queue): C:\ProgramData\Microsoft\Windows\WER\ReportQueue
+2026-03-17 17:05:32,824 - Scanner - INFO - Scanning Thumbnail Cache: C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer
+2026-03-17 17:05:32,834 - Scanner - INFO - Scanning Font Cache: C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache
+2026-03-17 17:05:32,839 - Scanner - INFO - Scanning Windows Installer Patch Cache: C:\WINDOWS\Installer\$PatchCache$
+2026-03-17 17:05:32,840 - Scanner - INFO - Scanning Windows Debug Dumps: C:\WINDOWS\Minidump
+2026-03-17 17:05:32,841 - Scanner - INFO - Scanning CBS Logs: C:\WINDOWS\Logs\CBS
+2026-03-17 17:05:32,842 - Scanner - INFO - Scanning Panther Logs: C:\WINDOWS\Panther
+2026-03-17 17:05:32,845 - Scanner - INFO - Scanning Windows Setup Logs: C:\WINDOWS\Logs\WindowsUpdate
+2026-03-17 17:05:32,851 - Scanner - INFO - Scanning DISM Logs: C:\WINDOWS\Logs\DISM
+2026-03-17 17:05:32,853 - Scanner - INFO - Skipping 'Chrome Cache' -- Chrome is running
+2026-03-17 17:05:32,853 - Scanner - INFO - Skipping 'Chrome Code Cache' -- Chrome is running
+2026-03-17 17:05:32,854 - Scanner - INFO - Skipping 'Chrome GPU Cache' -- Chrome is running
+2026-03-17 17:05:32,855 - Scanner - INFO - Skipping 'Chrome Service Worker Cache' -- Chrome is running
+2026-03-17 17:05:32,856 - Scanner - INFO - Scanning Edge Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+2026-03-17 17:05:32,858 - Scanner - INFO - Scanning Edge Code Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache
+2026-03-17 17:05:32,861 - Scanner - INFO - Scanning Edge GPU Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\ShaderCache
+2026-03-17 17:05:32,863 - Scanner - INFO - Scanning Edge Service Worker Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage
+2026-03-17 17:05:32,866 - Scanner - INFO - Scanning Pip Cache: C:\Users\devan\AppData\Local\pip\cache
+2026-03-17 17:05:34,046 - Scanner - INFO - Scanning NPM Cache: C:\Users\devan\AppData\Local\npm-cache
+2026-03-17 17:05:53,863 - Scanner - INFO - Scanning NVIDIA Shader Cache (DX): C:\Users\devan\AppData\Local\NVIDIA\DXCache
+2026-03-17 17:05:53,890 - Scanner - INFO - Scanning NVIDIA Shader Cache (GL): C:\Users\devan\AppData\Local\NVIDIA\GLCache
+2026-03-17 17:05:53,897 - Scanner - INFO - Scanning TypeScript Build Info: C:\Users\devan\AppData\Local\Microsoft\TypeScript
+2026-03-17 17:05:53,900 - Scanner - INFO - Scanning VS Code User Cache: C:\Users\devan\AppData\Roaming\Code\Cache
+2026-03-17 17:05:53,915 - Scanner - INFO - Scanning VS Code User CachedData: C:\Users\devan\AppData\Roaming\Code\CachedData
+2026-03-17 17:05:53,938 - Scanner - INFO - Scanning VS Code Logs: C:\Users\devan\AppData\Roaming\Code\logs
+2026-03-17 17:05:54,002 - Scanner - INFO - Scanning Hugging Face Cache: C:\Users\devan\.cache\huggingface
+2026-03-17 17:05:54,006 - Scanner - INFO - Scanning OneDrive Logs: C:\Users\devan\AppData\Local\Microsoft\OneDrive\logs
+2026-03-17 17:05:54,012 - Scanner - INFO - Scanning Steam HTML Cache: C:\Users\devan\AppData\Local\Steam\htmlcache
+2026-03-17 17:05:58,054 - Scanner - INFO - Scanning Windows Installer Temp: C:\ProgramData\Microsoft\Windows\WER\Temp
+2026-03-17 17:05:58,056 - Scanner - WARNING - BLOCKED: Downloads Installer Leftovers -> C:\Users\devan\Downloads is a protected path
+2026-03-17 17:05:58,056 - Scanner - INFO - Scanning Temp Internet Files: C:\Users\devan\AppData\Local\Microsoft\Windows\INetCache
+2026-03-17 17:05:58,061 - Scanner - INFO - Scanning Windows Notifications: C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications
+2026-03-17 17:05:58,066 - Scanner - INFO - Scanning Windows Action Center: C:\Users\devan\AppData\Local\Microsoft\Windows\ActionCenterCache
+2026-03-17 17:05:58,069 - Scanner - INFO - Scanning Windows Defender Scan Logs: C:\ProgramData\Microsoft\Windows Defender\Scans\History
+2026-03-17 17:05:58,118 - Scanner - INFO - Scanning USOShared Logs: C:\ProgramData\USOShared\Logs
+2026-03-17 17:05:58,120 - Scanner - INFO - Scanning Windows Setup API Logs: C:\ProgramData\Microsoft\Windows\WER\Temp
+2026-03-17 17:05:58,121 - Scanner - INFO - Scanning D3DSCache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-17 17:05:58,134 - Scanner - INFO - Scanning Connected Devices Platform: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-17 17:05:58,146 - Scanner - INFO - Scanning Comms Cache: C:\Users\devan\AppData\Local\Comms
+2026-03-17 17:05:58,156 - Scanner - INFO - Scanning Windows Defender Temp: C:\ProgramData\Microsoft\Windows Defender\LocalCopy
+2026-03-17 17:05:58,159 - Scanner - INFO - Scanning Windows Package Manager Logs: C:\Users\devan\AppData\Local\Packages
+2026-03-17 17:07:24,961 - AICopilot - INFO - Co-Pilot | Intent: scan_storage (conf=2.0) | Entities: {} | Query: i have started the scan but nothing is happening
+2026-03-17 17:07:29,590 - Scanner - INFO - Scanning Old Desktop Screenshots: C:\Users\devan\Pictures\Screenshots
+2026-03-17 17:07:29,620 - Scanner - INFO - Scanning Epic Games Logs: C:\Users\devan\AppData\Local\EpicGamesLauncher\Saved\Logs
+2026-03-17 17:07:29,639 - Scanner - INFO - Scanning DirectX Shader Cache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-17 17:07:29,655 - Scanner - INFO - Scanning Zoom Cache: C:\Users\devan\AppData\Local\Zoom\data
+2026-03-17 17:07:36,909 - Scanner - INFO - Scanning OBS Studio Logs: C:\Users\devan\AppData\Roaming\obs-studio\logs
+2026-03-17 17:07:36,912 - Scanner - INFO - Scanning OBS Studio Crash Logs: C:\Users\devan\AppData\Roaming\obs-studio\crashes
+2026-03-17 17:07:43,475 - Scanner - INFO - Skipping leftover 'Zoom' -- appears still installed in C:\Users\devan\AppData\Roaming
+2026-03-17 17:07:56,068 - Scanner - INFO - Skipping leftover 'zoom' -- appears still installed in C:\Users\devan\AppData\Roaming
+2026-03-17 17:07:58,427 - Scanner - INFO - Scan complete. Found 34 active targets.
+2026-03-17 17:07:58,428 - Scanner - INFO - Potential freeable space: 10.18 GB
+2026-03-17 17:07:58,428 - Scanner - INFO - Skipped 4 targets (apps running): Chrome Cache, Chrome Code Cache, Chrome GPU Cache, Chrome Service Worker Cache
+2026-03-17 17:07:58,429 - Relocator - INFO - Scanning for relocatable advanced caches...
+2026-03-17 17:08:15,940 - Relocator - DEBUG - Found relocatable NPM Cache sized 442.47 MB
+2026-03-17 17:08:16,652 - Relocator - DEBUG - Found relocatable Pip Cache sized 34.21 MB
+2026-03-17 17:08:16,652 - DevAnalyzer - INFO - Scanning for developer environments...
+2026-03-17 17:08:16,656 - DeepScanner - INFO - Scanning for large files / anomalies...
+2026-03-17 17:08:16,657 - SecurityScanner - INFO - Scanning Autostart persistence (Startup folder)
+2026-03-17 17:08:17,146 - DigitalTwin - INFO - Digital Twin captured state: CPU 0.0%, RAM 12.09GB
+2026-03-17 17:08:18,269 - DigitalTwin - INFO - Digital Twin tracked: Chrome usage is 1088.59 MB
+2026-03-17 17:08:19,029 - DigitalTwin - INFO - Digital Twin tracked: Discord usage is 506.62 MB
+2026-03-17 17:08:19,344 - DigitalTwin - INFO - Digital Twin tracked: VS Code usage is 506.54 MB
+2026-03-17 17:08:19,416 - DigitalTwin - INFO - Digital Twin tracked: NVIDIA usage is 4.83 MB
+2026-03-17 17:08:20,478 - DigitalTwin - INFO - Digital Twin tracked: Steam usage is 2005.92 MB
+2026-03-17 17:08:20,539 - StorageTracker - INFO - Storage telemetry snapshot recorded.
+2026-03-17 17:08:20,904 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-17 17:08:20,904 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-17 17:08:20,908 - SLMProcessor - INFO - SLM Processor initialized (Gemini 2.0 Flash backend)
+2026-03-17 17:09:16,542 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
+2026-03-17 17:09:21,680 - AICopilot - INFO - Co-Pilot | Intent: greeting (conf=2.5) | Entities: {} | Query: hey gemini
+2026-03-17 17:09:36,163 - CopilotMemory - INFO - Feedback logged: 61c43eeb-066b-42 -> rating=-1
+2026-03-17 17:09:42,115 - AICopilot - INFO - Co-Pilot | Intent: system_info (conf=5.5) | Entities: {} | Query: Show system info
+2026-03-17 17:09:51,968 - AICopilot - INFO - Co-Pilot | Intent: process_info (conf=3.5) | Entities: {} | Query: Show top processes
+2026-03-17 17:10:23,152 - AICopilot - INFO - Co-Pilot | Intent: system_info (conf=5.0) | Entities: {} | Query: top 20 Processes by Memory Usage:
+2026-03-17 17:10:59,054 - AICopilot - INFO - Co-Pilot | Intent: explain_recommendation (conf=0.5) | Entities: {} | Query: get more interactive
+2026-03-17 17:11:26,809 - CopilotMemory - INFO - Feedback logged: 5fc99b71-a7d9-40 -> rating=1
+2026-03-17 17:12:49,683 - Cleaner - INFO - Starting cleanup (Dry Run: False)
+2026-03-17 17:12:49,684 - Cleaner - INFO - Creating restore point on E:\ drive...
+2026-03-17 17:12:49,745 - Cleaner - INFO - Deleted old restore point: E:\StorageOptimizer_RestorePoints\RP_20260317_154845
+2026-03-17 17:13:34,154 - Cleaner - INFO - Restore point created: E:\StorageOptimizer_RestorePoints\RP_20260317_171249 (50000 files, 3.392 GB)
+2026-03-17 17:13:34,161 - Cleaner - INFO - Restore point saved: E:\StorageOptimizer_RestorePoints\RP_20260317_171249
+2026-03-17 17:13:34,161 - Cleaner - INFO - Cleaning: CBS Logs -> C:\WINDOWS\Logs\CBS
+2026-03-17 17:13:34,166 - Cleaner - INFO - Cleaning: C:\WINDOWS\Logs\CBS (Dry Run: False)
+2026-03-17 17:13:34,167 - Cleaner - INFO - Cleaning: Comms Cache -> C:\Users\devan\AppData\Local\Comms
+2026-03-17 17:13:34,169 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Comms (Dry Run: False)
+2026-03-17 17:13:34,552 - Cleaner - DEBUG - Could not remove directory: C:\Users\devan\AppData\Local\Comms\UnistoreDB
+2026-03-17 17:13:34,552 - Cleaner - INFO - Cleaning: Connected Devices Platform -> C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-17 17:13:34,554 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform (Dry Run: False)
+2026-03-17 17:13:34,653 - Cleaner - DEBUG - Could not remove directory: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform\00c514d2dc349899
+2026-03-17 17:13:34,758 - Cleaner - INFO - Cleaning: D3DSCache -> C:\Users\devan\AppData\Local\D3DSCache
+2026-03-17 17:13:34,760 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\D3DSCache (Dry Run: False)
+2026-03-17 17:13:35,385 - Cleaner - INFO - Cleaning: DISM Logs -> C:\WINDOWS\Logs\DISM
+2026-03-17 17:13:35,392 - Cleaner - WARNING - HARD BLOCKED (Windows/Microsoft): C:\WINDOWS\Logs\DISM
+2026-03-17 17:13:35,399 - Cleaner - INFO - Cleaning: Font Cache -> C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache
+2026-03-17 17:13:35,410 - Cleaner - INFO - Cleaning: C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache (Dry Run: False)
+2026-03-17 17:13:35,543 - Cleaner - INFO - Cleaning: Leftover (Roaming): Adobe -> C:\Users\devan\AppData\Roaming\Adobe
+2026-03-17 17:13:36,292 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Roaming\Adobe (Dry Run: False)
+2026-03-17 17:13:38,758 - Cleaner - DEBUG - SKIPPED dir (contains critical files): C:\Users\devan\AppData\Roaming\Adobe\UXP
+2026-03-17 17:13:38,758 - Cleaner - INFO - Cleaning: NPM Cache -> C:\Users\devan\AppData\Local\npm-cache
+2026-03-17 17:13:38,762 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\npm-cache (Dry Run: False)
+2026-03-17 17:13:53,770 - Cleaner - DEBUG - Subdir scan timed out: C:\Users\devan\AppData\Local\npm-cache\_cacache
+2026-03-17 17:14:23,584 - Cleaner - DEBUG - Subdir scan timed out: C:\Users\devan\AppData\Local\npm-cache\_npx
+2026-03-17 17:14:55,029 - Cleaner - DEBUG - send2trash timed out on dir: C:\Users\devan\AppData\Local\npm-cache\_npx
+2026-03-17 17:14:55,134 - Cleaner - INFO - Cleaning: Pip Cache -> C:\Users\devan\AppData\Local\pip\cache
+2026-03-17 17:14:55,143 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\pip\cache (Dry Run: False)
+2026-03-17 17:15:05,443 - Cleaner - INFO - Cleaning: Thumbnail Cache -> C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer
+2026-03-17 17:15:05,446 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer (Dry Run: False)
+2026-03-17 17:15:08,261 - Cleaner - INFO - Cleaning: User Temp -> C:\Users\devan\AppData\Local\Temp
+2026-03-17 17:15:08,265 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Temp (Dry Run: False)
+2026-03-17 17:15:09,322 - Cleaner - DEBUG - SKIPPED dir (contains critical files): C:\Users\devan\AppData\Local\Temp\CometInstaller
+2026-03-17 17:15:39,691 - Cleaner - DEBUG - SKIPPED dir (contains critical files): C:\Users\devan\AppData\Local\Temp\vscode-stable-user-x64
+2026-03-17 17:15:40,271 - Cleaner - INFO - Cleaning: VS Code Logs -> C:\Users\devan\AppData\Roaming\Code\logs
+2026-03-17 17:15:40,278 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Roaming\Code\logs (Dry Run: False)
+2026-03-17 17:15:41,946 - Cleaner - DEBUG - Could not remove directory: C:\Users\devan\AppData\Roaming\Code\logs\20260317T164522
+2026-03-17 17:15:41,946 - Cleaner - INFO - Cleaning: VS Code User Cache -> C:\Users\devan\AppData\Roaming\Code\Cache
+2026-03-17 17:15:41,949 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Roaming\Code\Cache (Dry Run: False)
+2026-03-17 17:15:42,364 - Cleaner - DEBUG - Could not remove directory: C:\Users\devan\AppData\Roaming\Code\Cache\No_Vary_Search
+2026-03-17 17:15:42,364 - Cleaner - INFO - Cleaning: VS Code User CachedData -> C:\Users\devan\AppData\Roaming\Code\CachedData
+2026-03-17 17:15:42,366 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Roaming\Code\CachedData (Dry Run: False)
+2026-03-17 17:15:43,210 - Cleaner - INFO - Cleaning: Windows Defender Scan Logs -> C:\ProgramData\Microsoft\Windows Defender\Scans\History
+2026-03-17 17:15:43,213 - Cleaner - INFO - Cleaning: C:\ProgramData\Microsoft\Windows Defender\Scans\History (Dry Run: False)
+2026-03-17 17:15:43,340 - Cleaner - DEBUG - Could not remove directory: C:\ProgramData\Microsoft\Windows Defender\Scans\History\ReportLatency
+2026-03-17 17:15:43,448 - Cleaner - INFO - Cleaning: Windows Notifications -> C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications
+2026-03-17 17:15:43,450 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications (Dry Run: False)
+2026-03-17 17:15:44,537 - Cleaner - DEBUG - Could not delete (permission denied): C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications\wpndatabase.db-shm
+2026-03-17 17:15:44,544 - Cleaner - INFO - Cleaning: Windows Package Manager Logs -> C:\Users\devan\AppData\Local\Packages
+2026-03-17 17:15:44,547 - Cleaner - INFO - Cleaning: C:\Users\devan\AppData\Local\Packages (Dry Run: False)
+2026-03-17 17:15:51,911 - Cleaner - DEBUG - SKIPPED dir (contains critical files): C:\Users\devan\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm
+2026-03-17 17:16:04,019 - Cleaner - DEBUG - SKIPPED (lock check timed out): C:\Users\devan\AppData\Local\Packages\AmazonVideo.PrimeVideo_pwbj9vvecjh7j\AppData\CacheStorage\Files4\TMI0T6WL_1\CELL8VRP_3\RQ7PG3S84W_2
+2026-03-17 17:16:09,916 - Cleaner - DEBUG - SKIPPED (lock check timed out): C:\Users\devan\AppData\Local\Packages\AmazonVideo.PrimeVideo_pwbj9vvecjh7j\AppData\CacheStorage\Files4\TMI0T6WL_1\DSCRPKEM_4\BYTSSVYKE2_4
+2026-03-17 17:16:21,096 - Cleaner - DEBUG - SKIPPED (lock check timed out): C:\Users\devan\AppData\Local\Packages\AmazonVideo.PrimeVideo_pwbj9vvecjh7j\AppData\CacheStorage\Files4\TMI0T6WL_1\DSCRPKEM_4\VREVJIXU5S_3
+2026-03-17 17:16:25,686 - Cleaner - DEBUG - SKIPPED (lock check timed out): C:\Users\devan\AppData\Local\Packages\AmazonVideo.PrimeVideo_pwbj9vvecjh7j\AppData\CacheStorage\Files4\TMI0T6WL_1\DSCRPKEM_4\W4039I0M9A_8
+2026-03-17 17:16:29,867 - Cleaner - DEBUG - SKIPPED (lock check timed out): C:\Users\devan\AppData\Local\Packages\AmazonVideo.PrimeVideo_pwbj9vvecjh7j\AppData\CacheStorage\Files4\TMI0T6WL_1\DSCRPKEM_4\YKK1400U4S_10
+2026-03-17 17:16:29,868 - Cleaner - DEBUG - Subdir scan timed out: C:\Users\devan\AppData\Local\Packages\AmazonVideo.PrimeVideo_pwbj9vvecjh7j
+2026-03-17 17:16:44,154 - Cleaner - DEBUG - SKIPPED dir (contains critical files): C:\Users\devan\AppData\Local\Packages\Microsoft.GamingApp_8wekyb3d8bbwe
+2026-03-17 17:17:01,606 - Cleaner - DEBUG - Could not remove directory: C:\Users\devan\AppData\Local\Packages\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy
+2026-03-17 17:17:06,301 - Cleaner - DEBUG - Could not remove directory: C:\Users\devan\AppData\Local\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe
+2026-03-17 17:17:21,331 - Cleaner - DEBUG - Subdir scan timed out: C:\Users\devan\AppData\Local\Packages\Microsoft.WindowsStore_8wekyb3d8bbwe
+2026-03-17 17:17:41,621 - Cleaner - DEBUG - SKIPPED dir (contains critical files): C:\Users\devan\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy
+2026-03-17 17:17:56,664 - Cleaner - WARNING - Target 'Windows Package Manager Logs' hit 120s timeout -- stopping early (117 cleaned so far)
+2026-03-17 17:17:56,667 - Cleaner - INFO - Cleaning: Windows Setup Logs -> C:\WINDOWS\Logs\WindowsUpdate
+2026-03-17 17:17:56,702 - Cleaner - WARNING - HARD BLOCKED (Windows/Microsoft): C:\WINDOWS\Logs\WindowsUpdate
+2026-03-17 17:17:56,708 - Cleaner - INFO - Cleaning: Windows Temp -> C:\WINDOWS\Temp
+2026-03-17 17:17:56,716 - Cleaner - INFO - Cleaning: C:\WINDOWS\Temp (Dry Run: False)
+2026-03-17 17:17:58,991 - Cleaner - INFO - Cleaning: Windows Update Cache -> C:\WINDOWS\SoftwareDistribution\Download
+2026-03-17 17:17:59,087 - Cleaner - INFO - Cleaning: C:\WINDOWS\SoftwareDistribution\Download (Dry Run: False)
+2026-03-17 17:18:00,068 - Cleaner - INFO - Starting RAM cleaning (non-destructive)...
+2026-03-17 17:18:06,887 - Cleaner - INFO - Working set trim: 142 trimmed, 113 skipped
+2026-03-17 17:18:08,540 - Cleaner - WARNING - NtSetSystemInformation returned status: 0x-3FFFFF9F
+2026-03-17 17:18:10,439 - Cleaner - INFO - RAM cleaning done. Before: 1.48 GB free -> After: 3.58 GB free (~2150 MB reclaimed)
+2026-03-17 17:18:10,447 - Cleaner - INFO - RAM cleaning freed ~2150 MB
+2026-03-17 17:18:10,455 - Cleaner - INFO - Cleanup complete. Freed: 0.87 GB
+2026-03-17 17:18:10,462 - Cleaner - INFO - Cleaned: 262, Failed: 31, Skipped: 3
+2026-03-17 17:18:12,322 - Scanner - INFO - Starting comprehensive storage scan...
+2026-03-17 17:18:12,328 - Scanner - INFO - Taking process snapshot for safety checks...
+2026-03-17 17:18:14,896 - Scanner - INFO - Detected 87 running processes
+2026-03-17 17:18:14,896 - Scanner - INFO - Scanning User Temp: C:\Users\devan\AppData\Local\Temp
+2026-03-17 17:18:14,925 - Scanner - INFO - Scanning Windows Temp: C:\WINDOWS\Temp
+2026-03-17 17:18:14,927 - Scanner - INFO - Scanning Crash Dumps: C:\Users\devan\AppData\Local\CrashDumps
+2026-03-17 17:18:14,929 - Scanner - INFO - Scanning Windows Update Cache: C:\WINDOWS\SoftwareDistribution\Download
+2026-03-17 17:18:14,930 - Scanner - INFO - Scanning Windows Error Reporting (System): C:\ProgramData\Microsoft\Windows\WER\ReportArchive
+2026-03-17 17:18:14,931 - Scanner - INFO - Scanning Windows Error Reporting (System Queue): C:\ProgramData\Microsoft\Windows\WER\ReportQueue
+2026-03-17 17:18:14,932 - Scanner - INFO - Scanning Thumbnail Cache: C:\Users\devan\AppData\Local\Microsoft\Windows\Explorer
+2026-03-17 17:18:14,944 - Scanner - INFO - Scanning Font Cache: C:\WINDOWS\ServiceProfiles\LocalService\AppData\Local\FontCache
+2026-03-17 17:18:14,947 - Scanner - INFO - Scanning Windows Installer Patch Cache: C:\WINDOWS\Installer\$PatchCache$
+2026-03-17 17:18:14,947 - Scanner - INFO - Scanning Windows Debug Dumps: C:\WINDOWS\Minidump
+2026-03-17 17:18:14,948 - Scanner - INFO - Scanning CBS Logs: C:\WINDOWS\Logs\CBS
+2026-03-17 17:18:14,949 - Scanner - INFO - Scanning Panther Logs: C:\WINDOWS\Panther
+2026-03-17 17:18:14,956 - Scanner - INFO - Scanning Windows Setup Logs: C:\WINDOWS\Logs\WindowsUpdate
+2026-03-17 17:18:14,976 - Scanner - INFO - Scanning DISM Logs: C:\WINDOWS\Logs\DISM
+2026-03-17 17:18:14,977 - Scanner - INFO - Skipping 'Chrome Cache' -- Chrome is running
+2026-03-17 17:18:14,978 - Scanner - INFO - Skipping 'Chrome Code Cache' -- Chrome is running
+2026-03-17 17:18:14,978 - Scanner - INFO - Skipping 'Chrome GPU Cache' -- Chrome is running
+2026-03-17 17:18:14,979 - Scanner - INFO - Skipping 'Chrome Service Worker Cache' -- Chrome is running
+2026-03-17 17:18:14,980 - Scanner - INFO - Scanning Edge Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Cache
+2026-03-17 17:18:14,982 - Scanner - INFO - Scanning Edge Code Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache
+2026-03-17 17:18:14,989 - Scanner - INFO - Scanning Edge GPU Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\ShaderCache
+2026-03-17 17:18:14,993 - Scanner - INFO - Scanning Edge Service Worker Cache: C:\Users\devan\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage
+2026-03-17 17:18:14,995 - Scanner - INFO - Scanning Pip Cache: C:\Users\devan\AppData\Local\pip\cache
+2026-03-17 17:18:14,998 - Scanner - INFO - Scanning NPM Cache: C:\Users\devan\AppData\Local\npm-cache
+2026-03-17 17:18:20,421 - Scanner - INFO - Scanning NVIDIA Shader Cache (DX): C:\Users\devan\AppData\Local\NVIDIA\DXCache
+2026-03-17 17:18:20,495 - Scanner - INFO - Scanning NVIDIA Shader Cache (GL): C:\Users\devan\AppData\Local\NVIDIA\GLCache
+2026-03-17 17:18:20,511 - Scanner - INFO - Scanning TypeScript Build Info: C:\Users\devan\AppData\Local\Microsoft\TypeScript
+2026-03-17 17:18:38,820 - Scanner - INFO - Scanning VS Code User Cache: C:\Users\devan\AppData\Roaming\Code\Cache
+2026-03-17 17:18:38,822 - Scanner - INFO - Scanning VS Code User CachedData: C:\Users\devan\AppData\Roaming\Code\CachedData
+2026-03-17 17:18:38,823 - Scanner - INFO - Scanning VS Code Logs: C:\Users\devan\AppData\Roaming\Code\logs
+2026-03-17 17:18:38,877 - Scanner - INFO - Scanning Hugging Face Cache: C:\Users\devan\.cache\huggingface
+2026-03-17 17:18:38,886 - Scanner - INFO - Scanning OneDrive Logs: C:\Users\devan\AppData\Local\Microsoft\OneDrive\logs
+2026-03-17 17:18:38,890 - Scanner - INFO - Scanning Steam HTML Cache: C:\Users\devan\AppData\Local\Steam\htmlcache
+2026-03-17 17:18:42,807 - Scanner - INFO - Scanning Windows Installer Temp: C:\ProgramData\Microsoft\Windows\WER\Temp
+2026-03-17 17:18:42,931 - Scanner - WARNING - BLOCKED: Downloads Installer Leftovers -> C:\Users\devan\Downloads is a protected path
+2026-03-17 17:18:42,933 - Scanner - INFO - Scanning Temp Internet Files: C:\Users\devan\AppData\Local\Microsoft\Windows\INetCache
+2026-03-17 17:18:42,984 - Scanner - INFO - Scanning Windows Notifications: C:\Users\devan\AppData\Local\Microsoft\Windows\Notifications
+2026-03-17 17:18:42,994 - Scanner - INFO - Scanning Windows Action Center: C:\Users\devan\AppData\Local\Microsoft\Windows\ActionCenterCache
+2026-03-17 17:18:42,996 - Scanner - INFO - Scanning Windows Defender Scan Logs: C:\ProgramData\Microsoft\Windows Defender\Scans\History
+2026-03-17 17:18:43,032 - Scanner - INFO - Scanning USOShared Logs: C:\ProgramData\USOShared\Logs
+2026-03-17 17:18:43,034 - Scanner - INFO - Scanning Windows Setup API Logs: C:\ProgramData\Microsoft\Windows\WER\Temp
+2026-03-17 17:18:43,036 - Scanner - INFO - Scanning D3DSCache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-17 17:18:43,038 - Scanner - INFO - Scanning Connected Devices Platform: C:\Users\devan\AppData\Local\ConnectedDevicesPlatform
+2026-03-17 17:18:43,048 - Scanner - INFO - Scanning Comms Cache: C:\Users\devan\AppData\Local\Comms
+2026-03-17 17:18:43,055 - Scanner - INFO - Scanning Windows Defender Temp: C:\ProgramData\Microsoft\Windows Defender\LocalCopy
+2026-03-17 17:18:43,059 - Scanner - INFO - Scanning Windows Package Manager Logs: C:\Users\devan\AppData\Local\Packages
+2026-03-17 17:21:38,989 - Scanner - INFO - Scanning Old Desktop Screenshots: C:\Users\devan\Pictures\Screenshots
+2026-03-17 17:21:39,005 - Scanner - INFO - Scanning Epic Games Logs: C:\Users\devan\AppData\Local\EpicGamesLauncher\Saved\Logs
+2026-03-17 17:21:39,016 - Scanner - INFO - Scanning DirectX Shader Cache: C:\Users\devan\AppData\Local\D3DSCache
+2026-03-17 17:21:39,021 - Scanner - INFO - Scanning Zoom Cache: C:\Users\devan\AppData\Local\Zoom\data
+2026-03-17 17:21:45,406 - Scanner - INFO - Scanning OBS Studio Logs: C:\Users\devan\AppData\Roaming\obs-studio\logs
+2026-03-17 17:21:45,408 - Scanner - INFO - Scanning OBS Studio Crash Logs: C:\Users\devan\AppData\Roaming\obs-studio\crashes
+2026-03-17 17:21:49,722 - Scanner - INFO - Skipping leftover 'Zoom' -- appears still installed in C:\Users\devan\AppData\Roaming
+2026-03-17 17:21:56,265 - Scanner - INFO - Skipping leftover 'zoom' -- appears still installed in C:\Users\devan\AppData\Roaming
+2026-03-17 17:21:58,148 - Scanner - INFO - Scan complete. Found 30 active targets.
+2026-03-17 17:21:58,148 - Scanner - INFO - Potential freeable space: 9.39 GB
+2026-03-17 17:21:58,149 - Scanner - INFO - Skipped 4 targets (apps running): Chrome Cache, Chrome Code Cache, Chrome GPU Cache, Chrome Service Worker Cache
+2026-03-17 17:21:58,149 - Relocator - INFO - Scanning for relocatable advanced caches...
+2026-03-17 17:22:01,875 - Relocator - DEBUG - Found relocatable NPM Cache sized 259.33 MB
+2026-03-17 17:22:01,879 - DevAnalyzer - INFO - Scanning for developer environments...
+2026-03-17 17:22:01,884 - DeepScanner - INFO - Scanning for large files / anomalies...
+2026-03-17 17:22:01,886 - SecurityScanner - INFO - Scanning Autostart persistence (Startup folder)
+2026-03-17 17:22:02,052 - DigitalTwin - INFO - Digital Twin captured state: CPU 0.0%, RAM 9.84GB
+2026-03-17 17:22:03,060 - DigitalTwin - INFO - Digital Twin tracked: Chrome usage is 1091.22 MB
+2026-03-17 17:22:03,275 - DigitalTwin - INFO - Digital Twin tracked: Discord usage is 506.62 MB
+2026-03-17 17:22:03,633 - DigitalTwin - INFO - Digital Twin tracked: VS Code usage is 474.94 MB
+2026-03-17 17:22:03,754 - DigitalTwin - INFO - Digital Twin tracked: NVIDIA usage is 4.83 MB
+2026-03-17 17:22:05,367 - DigitalTwin - INFO - Digital Twin tracked: Steam usage is 2005.92 MB
+2026-03-17 17:22:05,701 - StorageTracker - INFO - Storage telemetry snapshot recorded.
+2026-03-17 17:22:05,965 - AIAdvisor - INFO - Using unified optimization profile: Universal Mode
+2026-03-17 17:22:05,965 - AIAdvisor - INFO - Deep AI Analysis triggered.
+2026-03-17 17:22:05,966 - SLMProcessor - INFO - SLM Processor initialized (Gemini 2.0 Flash backend)
+2026-03-17 17:22:06,741 - MLModels - INFO - Storage Anomaly Detector (Isolation Forest) initialized.
