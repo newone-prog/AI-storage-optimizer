@@ -26,7 +26,7 @@ DEFAULT_SETTINGS = {
     "lazy_loading": True,
     "auto_restore_point": True,
     "quarantine_mode": True,
-    "gemini_api_key": "AIzaSyDFwfcc43dyzLK7PuOMQ8FxJ_TT8BbwDTs",
+    "gemini_api_key": "Your key",
 }
 
 _current_settings = dict(DEFAULT_SETTINGS)
